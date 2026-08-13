@@ -5,9 +5,22 @@
   var menuBtn = document.querySelector('.menu-btn');
   var mobileNav = document.querySelector('nav.mobile');
   if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', function () {
-      var open = mobileNav.classList.toggle('open');
+    function setMenu(open) {
+      mobileNav.classList.toggle('open', open);
       menuBtn.textContent = open ? '\u00d7' : '\u2630';
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    menuBtn.addEventListener('click', function () {
+      setMenu(!mobileNav.classList.contains('open'));
+    });
+    mobileNav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+        setMenu(false);
+        menuBtn.focus();
+      }
     });
   }
 
@@ -210,4 +223,20 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  /* ---------- keyboard: Alt+/ focuses TOC search ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && (e.key === '/' || e.code === 'Slash')) {
+      var s = document.getElementById('tocSearch');
+      if (s) {
+        e.preventDefault();
+        s.focus();
+        s.select();
+      }
+    }
+  });
+
+  /* ---------- console greeting ---------- */
+  console.log('%c<DevPath/>', 'color:#6fc2a4;font-family:monospace;font-size:16px;font-weight:bold;');
+  console.log('Full HTML (87 topics) and CSS (163 topics) references. Open the guides from the nav.');
 })();
