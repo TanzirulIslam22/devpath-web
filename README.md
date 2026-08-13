@@ -14,6 +14,7 @@
   <img alt="HTML topics" src="https://img.shields.io/badge/HTML%20Topics-87-orange">
   <img alt="CSS topics" src="https://img.shields.io/badge/CSS%20Topics-163-blue">
   <img alt="Static" src="https://img.shields.io/badge/Build-Static%20HTML%2FCSS%2FJS-0a0d12">
+  <a href="https://github.com/TanzirulIslam22/devpath-web/actions"><img alt="checks" src="https://github.com/TanzirulIslam22/devpath-web/actions/workflows/checks.yml/badge.svg"></a>
 </p>
 
 ---
@@ -81,7 +82,21 @@ devpath-web/
 
 1. **HTML** — structure first. Work the 16 chapters, then run the master checklist.
 2. **CSS** — when HTML feels automatic, style it. Work the 21 chapters and the full card example.
-3. **JavaScript / TypeScript / MERN** — coming soon.
+3. **JavaScript / TypeScript / MERN** — coming soon. Tracked in [ROADMAP.md](ROADMAP.md).
+
+## FAQ
+
+**Do I need to memorize all the topics?** No. Learn which category a problem
+belongs to, then reach for the right element or property. The master checklist
+exists so you know when you're actually ready to move on.
+
+**Why static files?** No build step, no dependencies, no lock-in. The content is
+the product — it deploys to any host and stays readable in ten years.
+
+**How do I revise?** Read a guide start to finish once, then come back every few
+months and skim one chapter. The sidebar TOC search and scroll-spy make that fast.
+
+**Can I contribute?** Yes — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Author
 
