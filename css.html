@@ -38,10 +38,10 @@
       <a class="soon">TS</a>
       <a class="soon">MERN</a>
     </nav>
-    <button class="menu-btn" aria-label="Toggle menu">&#9776;</button>
+    <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">&#9776;</button>
   </div>
 </header>
-<nav class="mobile">
+<nav class="mobile" id="mobileNav">
   <a href="index.html">home</a>
   <a href="html.html">HTML — complete guide</a>
   <a href="css.html">CSS — complete guide</a>
@@ -53,7 +53,7 @@
 <div class="guide">
 
   <!-- ================= SIDEBAR ================= -->
-  <aside class="g-side">
+  <aside class="g-side" id="gSide">
     <nav class="toc" aria-label="CSS table of contents">
       <div class="toc-head"><span>table of contents</span><span>CSS</span></div>
       <div class="toc-search"><input id="tocSearch" type="text" placeholder="filter topics…" autocomplete="off"></div>
@@ -290,7 +290,7 @@
 
   <!-- ================= MAIN ================= -->
   <main id="main" class="g-main">
-    <button class="toc-open-btn" type="button" aria-label="Open table of contents" aria-expanded="false">&#9776; Table of contents</button>
+    <button class="toc-open-btn" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="gSide">&#9776; Table of contents</button>
 
     <div class="g-head">
       <h1>CSS — the complete reference</h1>
