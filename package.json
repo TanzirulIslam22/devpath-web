@@ -1,0 +1,12 @@
+{
+  "name": "devpath-web",
+  "version": "1.0.0",
+  "description": "DevPath — a complete web development roadmap with full HTML and CSS reference guides.",
+  "private": true,
+  "license": "MIT",
+  "author": "Tanzirul Islam <tanzirul.islam56@gmail.com>",
+  "scripts": {
+    "test": "node scripts/validate.js",
+    "serve": "npx serve ."
+  }
+}
