@@ -11,6 +11,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - TypeScript reference guide
 - MERN stack module
 
+## [Unreleased]
+
+### Added
+- Site-wide search across both guides — 250 topics indexed, press `/` or click the search icon, keyboard-navigable results
+
 ## [1.0.0] - 2026-08-13
 
 ### Added

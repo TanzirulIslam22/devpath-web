@@ -34,6 +34,7 @@ JavaScript, TypeScript and MERN modules are planned as next chapters.
 ## Features
 
 - Dark, developer-friendly design with syntax-highlighted code blocks
+- **Site-wide search** across all 250 topics in both guides — press `/` anywhere or click the search icon
 - Fixed sidebar table of contents with live search and scroll-spy highlighting
 - One-click copy buttons on every code block
 - Reading-progress bar and back-to-top control on all guides
@@ -71,10 +72,11 @@ The same check runs automatically on every push via the GitHub Actions workflow.
 
 | Shortcut | Action |
 | --- | --- |
+| `/` | Open site-wide search |
 | `Alt` + `/` | Focus the guide's table-of-contents search |
 | `Alt` + `↓` / `j` | Jump to the next topic |
 | `Alt` + `↑` / `k` | Jump to the previous topic |
-| `Esc` | Close the mobile nav or TOC drawer |
+| `Esc` | Close the search, mobile nav or TOC drawer |
 
 ## Project structure
 

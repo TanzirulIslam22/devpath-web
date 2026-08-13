@@ -24,7 +24,7 @@ project is going.
 - [x] Mobile TOC drawer and mobile nav
 - [x] SEO/social meta, favicon, 404 page, sitemap, robots
 - [x] Print stylesheet and accessibility (skip links, focus-visible, reduced motion)
-- [ ] Site-wide search across both guides
+- [x] Site-wide search across both guides (`/`)
 - [ ] Print-to-PDF button per chapter
 - [ ] Light theme option
 
