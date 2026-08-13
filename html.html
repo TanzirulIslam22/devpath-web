@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTML — The Complete Reference | DevPath</title>
 <meta name="description" content="Every HTML topic you need — fundamentals, elements, attributes, text semantics, links, images, lists, tables, forms, semantic HTML, accessibility, ARIA, head & meta, SEO, performance, security, DOM and more.">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="canonical" href="https://devpath-web.netlify.app/html.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HTML — The Complete Reference | DevPath">
+<meta property="og:description" content="Every HTML topic you need — fundamentals, elements, semantics, forms, accessibility, SEO and more.">
+<meta property="og:url" content="https://devpath-web.netlify.app/html.html">
+<meta property="og:image" content="https://devpath-web.netlify.app/assets/favicon.svg">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-nav">
   <div class="nav-inner">
@@ -184,8 +195,8 @@
   </aside>
 
   <!-- ================= MAIN ================= -->
-  <main class="g-main">
-    <button class="toc-open-btn" type="button">&#9776; Table of contents</button>
+  <main id="main" class="g-main">
+    <button class="toc-open-btn" type="button" aria-label="Open table of contents" aria-expanded="false">&#9776; Table of contents</button>
 
     <div class="g-head">
       <h1>HTML — the complete reference</h1>
@@ -217,7 +228,7 @@
         <div class="topic-head"><span class="t-num">02</span><h3>Document structure</h3></div>
         <p>Every HTML page shares the same skeleton. Know what each part is for:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
@@ -244,7 +255,7 @@
         <div class="topic-head"><span class="t-num">03</span><h3>Elements, tags &amp; attributes</h3></div>
         <p>The difference matters. An <b>element</b> is the whole thing; <b>tags</b> are its opening/closing markers; an <b>attribute</b> configures it.</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;p class="text"&gt;Hello&lt;/p&gt;</code></pre>
         </div>
         <ul>
@@ -259,7 +270,7 @@
         <div class="topic-head"><span class="t-num">04</span><h3>Block vs inline</h3></div>
         <p><b>Block</b> elements start on a new line and occupy the full available width. <b>Inline</b> elements flow within surrounding text.</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- block --&gt;
 &lt;div&gt; &lt;p&gt; &lt;h1&gt; &lt;section&gt; &lt;article&gt; &lt;header&gt;
 &lt;footer&gt; &lt;nav&gt; &lt;main&gt; &lt;ul&gt; &lt;table&gt; &lt;form&gt;
@@ -274,7 +285,7 @@
       <section class="topic" id="t5">
         <div class="topic-head"><span class="t-num">05</span><h3>Comments</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- This is a comment. It is not rendered. --&gt;</code></pre>
         </div>
         <div class="note note-warn"><b>Never</b> put passwords, API keys, or secrets in HTML comments — the source is public to anyone who opens the page.</div>
@@ -284,7 +295,7 @@
         <div class="topic-head"><span class="t-num">06</span><h3>HTML entities</h3></div>
         <p>Reserved characters and special symbols are written as <b>entities</b> so the parser doesn't misinterpret them:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&amp;nbsp;  no-break space
 &amp;lt;    &lt;
 &amp;gt;    &gt;
@@ -293,7 +304,7 @@
 &amp;apos;  '</code></pre>
         </div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;p&gt;5 &amp;lt; 10&lt;/p&gt;</code></pre>
         </div>
         <p>Rendered as: <code class="ic">5 &lt; 10</code></p>
@@ -308,7 +319,7 @@
       <section class="topic" id="t7">
         <div class="topic-head"><span class="t-num">07</span><h3>Headings h1–h6</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;h1&gt;Heading 1&lt;/h1&gt;
 &lt;h2&gt;Heading 2&lt;/h2&gt;
 &lt;h3&gt;Heading 3&lt;/h3&gt;
@@ -322,7 +333,7 @@
       <section class="topic" id="t8">
         <div class="topic-head"><span class="t-num">08</span><h3>Paragraph, br, hr</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;p&gt;A paragraph of text.&lt;/p&gt;
 &lt;p&gt;Line one&lt;br&gt;line two&lt;/p&gt;
 &lt;hr&gt;</code></pre>
@@ -338,7 +349,7 @@
       <section class="topic" id="t9">
         <div class="topic-head"><span class="t-num">09</span><h3>strong, em, mark, del, ins</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;strong&gt;Important&lt;/strong&gt;   semantic emphasis / importance
 &lt;em&gt;Emphasized&lt;/em&gt;           stress emphasis
 &lt;mark&gt;Highlighted&lt;/mark&gt;       marked / highlighted
@@ -356,7 +367,7 @@
       <section class="topic" id="t10">
         <div class="topic-head"><span class="t-num">10</span><h3>sub, sup, small</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">H&lt;sub&gt;2&lt;/sub&gt;O
 x&lt;sup&gt;2&lt;/sup&gt;
 &lt;small&gt;Copyright information&lt;/small&gt;</code></pre>
@@ -367,7 +378,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t11">
         <div class="topic-head"><span class="t-num">11</span><h3>code &amp; pre</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;p&gt;Run &lt;code&gt;npm start&lt;/code&gt; to begin.&lt;/p&gt;
 
 &lt;pre&gt;
@@ -384,7 +395,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t12">
         <div class="topic-head"><span class="t-num">12</span><h3>blockquote &amp; q</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;blockquote cite="https://example.com/source"&gt;
   This is a quotation.
 &lt;/blockquote&gt;
@@ -397,7 +408,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t13">
         <div class="topic-head"><span class="t-num">13</span><h3>abbr, cite, time</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
 
 &lt;cite&gt;Clean Code&lt;/cite&gt;
@@ -420,7 +431,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t14">
         <div class="topic-head"><span class="t-num">14</span><h3>The anchor tag</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;a href="https://example.com"&gt;Visit&lt;/a&gt;</code></pre>
         </div>
         <p><code class="ic">href</code> is the destination. Without it the link does nothing.</p>
@@ -429,7 +440,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t15">
         <div class="topic-head"><span class="t-num">15</span><h3>Relative vs absolute URLs</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- absolute: full address --&gt;
 &lt;a href="https://example.com/about"&gt;About&lt;/a&gt;
 
@@ -446,7 +457,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
         <div class="topic-head"><span class="t-num">16</span><h3>Fragment links</h3></div>
         <p>A link to a section of a page, using an element's <code class="ic">id</code>:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;a href="#contact"&gt;Contact&lt;/a&gt;
 
 &lt;section id="contact"&gt;
@@ -458,7 +469,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t17">
         <div class="topic-head"><span class="t-num">17</span><h3>target &amp; rel</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;a href="https://example.com" target="_blank" rel="noopener noreferrer"&gt;
   Visit
 &lt;/a&gt;</code></pre>
@@ -474,7 +485,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t18">
         <div class="topic-head"><span class="t-num">18</span><h3>mailto / tel</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;a href="mailto:test@example.com"&gt;Email&lt;/a&gt;
 &lt;a href="tel:+880123456789"&gt;Call&lt;/a&gt;</code></pre>
         </div>
@@ -490,7 +501,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t19">
         <div class="topic-head"><span class="t-num">19</span><h3>The img element</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;img src="image.jpg" alt="A mountain"&gt;</code></pre>
         </div>
         <p><code class="ic">src</code> is the image source. <code class="ic">alt</code> is the alternative text — describe the image's <b>meaning</b>, not its appearance.</p>
@@ -499,7 +510,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t20">
         <div class="topic-head"><span class="t-num">20</span><h3>alt text</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- bad: no alt --&gt;
 &lt;img src="cat.jpg"&gt;
 
@@ -515,7 +526,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t21">
         <div class="topic-head"><span class="t-num">21</span><h3>width, height, loading</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;img src="image.jpg" alt="A mountain" width="800" height="500" loading="lazy"&gt;</code></pre>
         </div>
         <ul>
@@ -528,7 +539,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
         <div class="topic-head"><span class="t-num">22</span><h3>Responsive images: srcset / sizes</h3></div>
         <p>Give the browser <b>candidates</b> with <code class="ic">srcset</code> and <b>rules</b> with <code class="ic">sizes</code>. It picks the best file for the viewport and device:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;img
   src="small.jpg"
   srcset="small.jpg 480w, medium.jpg 800w, large.jpg 1200w"
@@ -542,7 +553,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
         <div class="topic-head"><span class="t-num">23</span><h3>The picture element</h3></div>
         <p>For <b>art direction</b> — showing genuinely different crops per screen size:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;picture&gt;
   &lt;source media="(max-width: 600px)" srcset="mobile.jpg"&gt;
   &lt;source media="(min-width: 601px)" srcset="desktop.jpg"&gt;
@@ -555,7 +566,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t24">
         <div class="topic-head"><span class="t-num">24</span><h3>Audio</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;audio controls&gt;
   &lt;source src="song.mp3" type="audio/mpeg"&gt;
 &lt;/audio&gt;</code></pre>
@@ -566,7 +577,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t25">
         <div class="topic-head"><span class="t-num">25</span><h3>Video</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;video controls poster="thumbnail.jpg" width="800"&gt;
   &lt;source src="video.mp4" type="video/mp4"&gt;
 &lt;/video&gt;</code></pre>
@@ -578,7 +589,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
         <div class="topic-head"><span class="t-num">26</span><h3>iframe &amp; embedded content</h3></div>
         <p><code class="ic">iframe</code> embeds another document. You'll meet it with YouTube, Google Maps, dashboards and external widgets.</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;iframe src="https://example.com" title="Example website"&gt;
 &lt;/iframe&gt;</code></pre>
         </div>
@@ -588,7 +599,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t27">
         <div class="topic-head"><span class="t-num">27</span><h3>SVG</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;svg width="100" height="100" viewBox="0 0 100 100"&gt;
   &lt;circle cx="50" cy="50" r="40" fill="tomato"/&gt;
 &lt;/svg&gt;</code></pre>
@@ -599,7 +610,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t28">
         <div class="topic-head"><span class="t-num">28</span><h3>Canvas</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;canvas id="myCanvas" width="300" height="150"&gt;&lt;/canvas&gt;</code></pre>
         </div>
         <p>Canvas is a <b>bitmap</b> drawing surface — it draws nothing until JavaScript does. SVG → vector/DOM; Canvas → pixel drawing.</p>
@@ -614,7 +625,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t29">
         <div class="topic-head"><span class="t-num">29</span><h3>Unordered &amp; ordered lists</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;ul&gt;
   &lt;li&gt;HTML&lt;/li&gt;
   &lt;li&gt;CSS&lt;/li&gt;
@@ -633,7 +644,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t30">
         <div class="topic-head"><span class="t-num">30</span><h3>Description lists</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;dl&gt;
   &lt;dt&gt;HTML&lt;/dt&gt;
   &lt;dd&gt;Markup language for webpages.&lt;/dd&gt;
@@ -648,7 +659,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t31">
         <div class="topic-head"><span class="t-num">31</span><h3>Tables</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;table&gt;
   &lt;caption&gt;Students&lt;/caption&gt;
   &lt;thead&gt;
@@ -682,7 +693,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t32">
         <div class="topic-head"><span class="t-num">32</span><h3>colspan / rowspan</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;td colspan="2"&gt;Total&lt;/td&gt;  &lt;!-- spans 2 columns --&gt;
 &lt;td rowspan="3"&gt;Merged&lt;/td&gt;  &lt;!-- spans 3 rows --&gt;</code></pre>
         </div>
@@ -697,7 +708,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t33">
         <div class="topic-head"><span class="t-num">33</span><h3>Form basics</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;form action="/submit" method="POST"&gt;
   &lt;label for="name"&gt;Name&lt;/label&gt;
   &lt;input type="text" id="name" name="name"&gt;
@@ -711,7 +722,7 @@ x&lt;sup&gt;2&lt;/sup&gt;
       <section class="topic" id="t34">
         <div class="topic-head"><span class="t-num">34</span><h3>label &amp; fieldset</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;label for="email"&gt;Email&lt;/label&gt;
 &lt;input id="email" type="email"&gt;
 
@@ -730,14 +741,14 @@ x&lt;sup&gt;2&lt;/sup&gt;
         <div class="topic-head"><span class="t-num">35</span><h3>Input types</h3></div>
         <p>The <code class="ic">type</code> attribute changes behavior, validation and the on-screen keyboard. Know these:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">text, password, email, number, tel, url, search,
 date, time, datetime-local, month, week,
 color, file, checkbox, radio, range, hidden,
 submit, reset, button</code></pre>
         </div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;input type="email"&gt;
 &lt;input type="password"&gt;
 &lt;input type="number" min="1" max="10"&gt;
@@ -753,7 +764,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t36">
         <div class="topic-head"><span class="t-num">36</span><h3>Form attributes</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;input type="email" name="email" placeholder="Enter email"
   required autocomplete="email" maxlength="254"&gt;
 
@@ -772,7 +783,7 @@ submit, reset, button</code></pre>
         <div class="topic-head"><span class="t-num">37</span><h3>Radio buttons</h3></div>
         <p>Same <code class="ic">name</code> = same group = only one selectable:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;label&gt;
   &lt;input type="radio" name="gender" value="male"&gt; Male
 &lt;/label&gt;
@@ -785,7 +796,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t38">
         <div class="topic-head"><span class="t-num">38</span><h3>Checkboxes</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;label&gt;
   &lt;input type="checkbox" name="skills" value="html"&gt; HTML
 &lt;/label&gt;
@@ -799,7 +810,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t39">
         <div class="topic-head"><span class="t-num">39</span><h3>Select / optgroup</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;select name="country"&gt;
   &lt;option value="bd"&gt;Bangladesh&lt;/option&gt;
   &lt;option value="in"&gt;India&lt;/option&gt;
@@ -819,7 +830,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t40">
         <div class="topic-head"><span class="t-num">40</span><h3>Textarea</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;textarea name="message" rows="5" cols="30"
   placeholder="Write something..."&gt;&lt;/textarea&gt;</code></pre>
         </div>
@@ -829,14 +840,14 @@ submit, reset, button</code></pre>
       <section class="topic" id="t41">
         <div class="topic-head"><span class="t-num">41</span><h3>File upload</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;input type="file"&gt;
 &lt;input type="file" multiple&gt;
 &lt;input type="file" accept="image/png, image/jpeg"&gt;</code></pre>
         </div>
         <p>File uploads travel in <code class="ic">multipart/form-data</code> — set it on the form:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;form action="/upload" method="POST" enctype="multipart/form-data"&gt;</code></pre>
         </div>
       </section>
@@ -844,7 +855,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t42">
         <div class="topic-head"><span class="t-num">42</span><h3>Built-in validation</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;input required&gt;
 &lt;input type="email" required&gt;
 &lt;input minlength="8"&gt;
@@ -858,7 +869,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t43">
         <div class="topic-head"><span class="t-num">43</span><h3>The name attribute</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;input type="text" name="username"&gt;</code></pre>
         </div>
         <p><code class="ic">name</code> is the <b>key</b> the value is sent under. Without it, the field's value generally won't be submitted at all. A field with no <code class="ic">name</code> sends nothing.</p>
@@ -867,7 +878,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t44">
         <div class="topic-head"><span class="t-num">44</span><h3>GET vs POST</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;form action="/search" method="GET"&gt;...&lt;/form&gt;   &lt;!-- search, filters, reading --&gt;
 &lt;form action="/login" method="POST"&gt;...&lt;/form&gt;  &lt;!-- login, create, upload --&gt;</code></pre>
         </div>
@@ -880,7 +891,7 @@ submit, reset, button</code></pre>
       <section class="topic" id="t45">
         <div class="topic-head"><span class="t-num">45</span><h3>enctype</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">application/x-www-form-urlencoded  &lt;!-- default --&gt;
 multipart/form-data                &lt;!-- REQUIRED for file uploads --&gt;
 text/plain                         &lt;!-- rarely used --&gt;</code></pre>
@@ -892,7 +903,7 @@ text/plain                         &lt;!-- rarely used --&gt;</code></pre>
         <div class="topic-head"><span class="t-num">46</span><h3>Client vs server validation</h3></div>
         <p>HTML validation helps the user; backend validation protects your app.</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">CODE</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">CODE</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">Frontend validation
       &darr;
 Backend validation
@@ -922,7 +933,7 @@ Database</code></pre>
       <section class="topic" id="t48">
         <div class="topic-head"><span class="t-num">48</span><h3>The layout elements</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;header&gt;  &lt;!-- page or section intro: logo, headline, nav --&gt;
 &lt;nav&gt;      &lt;!-- navigation links --&gt;
 &lt;main&gt;     &lt;!-- the dominant content (one per page) --&gt;
@@ -937,7 +948,7 @@ Database</code></pre>
       <section class="topic" id="t49">
         <div class="topic-head"><span class="t-num">49</span><h3>A complete semantic page</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;body&gt;
   &lt;header&gt;
     &lt;nav&gt;...&lt;/nav&gt;
@@ -957,13 +968,13 @@ Database</code></pre>
       <section class="topic" id="t50">
         <div class="topic-head"><span class="t-num">50</span><h3>div / span &amp; div soup</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;div&gt;...&lt;/div&gt;              &lt;!-- block-level generic container --&gt;
 &lt;p&gt;Hello &lt;span&gt;world&lt;/span&gt;&lt;/p&gt; &lt;!-- inline generic container --&gt;</code></pre>
         </div>
         <p><code class="ic">div</code> and <code class="ic">span</code> are <b>last resorts</b> when no semantic element fits. Avoid this:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;div&gt;
   &lt;div&gt;
     &lt;div&gt;
@@ -975,7 +986,7 @@ Database</code></pre>
       <section class="topic" id="t51">
         <div class="topic-head"><span class="t-num">51</span><h3>id vs class</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;div id="header"&gt;...&lt;/div&gt;   &lt;!-- unique in the document --&gt;
 &lt;div class="card"&gt;...&lt;/div&gt;    &lt;!-- reusable --&gt;</code></pre>
         </div>
@@ -986,13 +997,13 @@ Database</code></pre>
         <div class="topic-head"><span class="t-num">52</span><h3>data-* attributes</h3></div>
         <p>Your own private attributes for JavaScript — the <code class="ic">dataset</code> API reads them:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;button data-user-id="123"&gt;Delete&lt;/button&gt;
 
 &lt;div data-product-id="55" data-category="laptop"&gt;&lt;/div&gt;</code></pre>
         </div>
         <div class="code">
-          <div class="code-tab"><span class="lang">JS</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">JS</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-js">button.dataset.userId;      // "123"
 div.dataset.productId;      // "55"
 div.dataset.category;       // "laptop"</code></pre>
@@ -1003,7 +1014,7 @@ div.dataset.category;       // "laptop"</code></pre>
         <div class="topic-head"><span class="t-num">53</span><h3>Global attributes</h3></div>
         <p>Work on every element. You won't use them all daily — but know what each does:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">id, class, style, title, lang, dir,
 hidden, tabindex, contenteditable, draggable,
 spellcheck, translate, data-*</code></pre>
@@ -1019,7 +1030,7 @@ spellcheck, translate, data-*</code></pre>
       <section class="topic" id="t54">
         <div class="topic-head"><span class="t-num">54</span><h3>The head element</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
@@ -1033,7 +1044,7 @@ spellcheck, translate, data-*</code></pre>
       <section class="topic" id="t55">
         <div class="topic-head"><span class="t-num">55</span><h3>meta essentials</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;title&gt;My Website&lt;/title&gt;          &lt;!-- tab + search headline --&gt;
 
 &lt;meta charset="UTF-8"&gt;              &lt;!-- character encoding --&gt;
@@ -1055,7 +1066,7 @@ spellcheck, translate, data-*</code></pre>
       <section class="topic" id="t56">
         <div class="topic-head"><span class="t-num">56</span><h3>External CSS &amp; JS</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;link rel="stylesheet" href="style.css"&gt;
 
 &lt;script src="script.js"&gt;&lt;/script&gt;      &lt;!-- blocks parsing --&gt;
@@ -1068,7 +1079,7 @@ spellcheck, translate, data-*</code></pre>
       <section class="topic" id="t57">
         <div class="topic-head"><span class="t-num">57</span><h3>base &amp; favicon</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;base href="/"&gt;   &lt;!-- base URL for all relative links (rare, know it) --&gt;
 
 &lt;link rel="icon" href="/favicon.ico" type="image/x-icon"&gt;</code></pre>
@@ -1103,7 +1114,7 @@ spellcheck, translate, data-*</code></pre>
       <section class="topic" id="t60">
         <div class="topic-head"><span class="t-num">60</span><h3>Labels, alt &amp; native controls</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- label your fields --&gt;
 &lt;label for="email"&gt;Email&lt;/label&gt;
 &lt;input id="email" type="email"&gt;
@@ -1122,7 +1133,7 @@ spellcheck, translate, data-*</code></pre>
         <div class="topic-head"><span class="t-num">61</span><h3>ARIA</h3></div>
         <p><b>ARIA</b> = Accessible Rich Internet Applications. It adjusts the accessibility tree when native HTML isn't enough.</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;button aria-label="Close menu"&gt;&times;&lt;/button&gt;
 
 aria-label        &lt;!-- accessible name --&gt;
@@ -1141,7 +1152,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t62">
         <div class="topic-head"><span class="t-num">62</span><h3>Keyboard accessibility</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;button&gt;Submit&lt;/button&gt;  &lt;!-- natively focusable + Enter/Space works --&gt;
 
 &lt;div tabindex="0"&gt;...&lt;/div&gt;  &lt;!-- made focusable manually (sparingly) --&gt;</code></pre>
@@ -1153,7 +1164,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
         <div class="topic-head"><span class="t-num">63</span><h3>The accessibility tree</h3></div>
         <p>Browsers derive a separate <b>accessibility tree</b> from the DOM for assistive technology. Semantic elements map to meaningful roles automatically — that's why:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;button&gt;Submit&lt;/button&gt;  &lt;!-- becomes role="button", keyboard-able --&gt;
 &lt;div&gt;Submit&lt;/div&gt;          &lt;!-- no role, no behavior --&gt;</code></pre>
         </div>
@@ -1169,7 +1180,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
         <div class="topic-head"><span class="t-num">64</span><h3>details / summary</h3></div>
         <p>Native accordion — no JavaScript required:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;details&gt;
   &lt;summary&gt;What is HTML?&lt;/summary&gt;
   &lt;p&gt;HTML structures webpages.&lt;/p&gt;
@@ -1181,7 +1192,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t65">
         <div class="topic-head"><span class="t-num">65</span><h3>dialog</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;dialog id="modal"&gt;
   &lt;p&gt;Confirmation&lt;/p&gt;
   &lt;button&gt;Close&lt;/button&gt;
@@ -1194,7 +1205,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
         <div class="topic-head"><span class="t-num">66</span><h3>template</h3></div>
         <p>An inert HTML fragment cloned later by JavaScript:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;template id="cardTemplate"&gt;
   &lt;div class="card"&gt;
     &lt;h2&gt;&lt;/h2&gt;
@@ -1207,7 +1218,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t67">
         <div class="topic-head"><span class="t-num">67</span><h3>Web Components concept</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;my-card&gt;&lt;/my-card&gt;</code></pre>
         </div>
         <p>Custom elements, Shadow DOM and templates together form Web Components. You don't need to master them before React — just understand the idea of reusable, encapsulated custom tags.</p>
@@ -1216,7 +1227,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t68">
         <div class="topic-head"><span class="t-num">68</span><h3>contenteditable</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;div contenteditable="true"&gt;
   Edit this text.
 &lt;/div&gt;</code></pre>
@@ -1227,7 +1238,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t69">
         <div class="topic-head"><span class="t-num">69</span><h3>hidden</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;div hidden&gt;Hidden content&lt;/div&gt;</code></pre>
         </div>
         <p>Removes the element from rendering entirely. Different from merely hiding visually with CSS (<code class="ic">visibility</code> keeps the space, <code class="ic">hidden</code> doesn't).</p>
@@ -1236,7 +1247,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t70">
         <div class="topic-head"><span class="t-num">70</span><h3>noscript</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;noscript&gt;
   Please enable JavaScript.
 &lt;/noscript&gt;</code></pre>
@@ -1253,7 +1264,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t71">
         <div class="topic-head"><span class="t-num">71</span><h3>defer / async</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;script src="script.js"&gt;&lt;/script&gt;      &lt;!-- blocks HTML parsing --&gt;
 &lt;script src="script.js" defer&gt;&lt;/script&gt;  &lt;!-- waits for HTML, runs in order --&gt;
 &lt;script src="script.js" async&gt;&lt;/script&gt;  &lt;!-- downloads async, runs when ready --&gt;</code></pre>
@@ -1264,7 +1275,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t72">
         <div class="topic-head"><span class="t-num">72</span><h3>loading="lazy"</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;img src="large-image.jpg" loading="lazy" alt="..."&gt;
 &lt;iframe src="map.html" loading="lazy" title="Map"&gt;&lt;/iframe&gt;</code></pre>
         </div>
@@ -1274,7 +1285,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t73">
         <div class="topic-head"><span class="t-num">73</span><h3>Resource hints</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
 &lt;link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin&gt;
 &lt;link rel="prefetch" href="next-page.html"&gt;
@@ -1292,7 +1303,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t74">
         <div class="topic-head"><span class="t-num">74</span><h3>iframe security</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;iframe
   src="https://untrusted.example"
   sandbox="allow-scripts"
@@ -1325,7 +1336,7 @@ role              &lt;!-- override/define a role --&gt;</code></pre>
       <section class="topic" id="t76">
         <div class="topic-head"><span class="t-num">76</span><h3>Absolute / relative / root-relative</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">URL</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">URL</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">https://example.com/images/logo.png   &lt;!-- absolute --&gt;
 images/logo.png                        &lt;!-- relative --&gt;
 /images/logo.png                       &lt;!-- root-relative --&gt;
@@ -1338,7 +1349,7 @@ images/logo.png                        &lt;!-- relative --&gt;
         <div class="topic-head"><span class="t-num">77</span><h3>Path practice</h3></div>
         <p>Common project layout and how files reference each other:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">FILES</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">FILES</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">project/
   index.html
   about.html
@@ -1363,7 +1374,7 @@ about.html links to:
         <div class="topic-head"><span class="t-num">78</span><h3>The DOM tree</h3></div>
         <p>The browser turns your markup into a tree of objects:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">DOM</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">DOM</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">Document
   &darr; html
       &darr; head
@@ -1373,7 +1384,7 @@ about.html links to:
         </div>
         <p>JavaScript interacts with this tree:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">JS</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">JS</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-js">document.querySelector('h1')
 document.getElementById('header')
 element.textContent
@@ -1396,7 +1407,7 @@ element.classList</code></pre>
       <section class="topic" id="t80">
         <div class="topic-head"><span class="t-num">80</span><h3>Common mistakes</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">FIX</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">FIX</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;!-- 1. &lt;br&gt; stacks for spacing  -- use CSS margin/padding --&gt;
 &lt;br&gt;&lt;br&gt;&lt;br&gt;
 
@@ -1426,7 +1437,7 @@ element.classList</code></pre>
         <div class="topic-head"><span class="t-num">81</span><h3>Deprecated tags</h3></div>
         <p>Recognize these old tags, but never use them in new projects — CSS replaces them all:</p>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;center&gt; &lt;font&gt; &lt;marquee&gt; &lt;big&gt; &lt;strike&gt; &lt;u&gt;</code></pre>
         </div>
       </section>
@@ -1434,7 +1445,7 @@ element.classList</code></pre>
       <section class="topic" id="t82">
         <div class="topic-head"><span class="t-num">82</span><h3>Internationalization</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;html lang="en"&gt;        &lt;!-- English --&gt;
 &lt;html lang="bn"&gt;        &lt;!-- Bangla --&gt;
 
@@ -1481,7 +1492,7 @@ dir="rtl"                  &lt;!-- right-to-left (Arabic, etc.) --&gt;</code></p
       <section class="topic" id="t85">
         <div class="topic-head"><span class="t-num">85</span><h3>Project file structure</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">FILES</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">FILES</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">project/
   &darr; index.html
   &darr; about.html
@@ -1505,7 +1516,7 @@ dir="rtl"                  &lt;!-- right-to-left (Arabic, etc.) --&gt;</code></p
       <section class="topic" id="t86">
         <div class="topic-head"><span class="t-num">86</span><h3>HTML + CSS + JS</h3></div>
         <div class="code">
-          <div class="code-tab"><span class="lang">MODEL</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">MODEL</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">            WEBSITE
                &darr;
     HTML     CSS       JS
@@ -1516,7 +1527,7 @@ dir="rtl"                  &lt;!-- right-to-left (Arabic, etc.) --&gt;</code></p
               DOM</code></pre>
         </div>
         <div class="code">
-          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">copy</button></div>
           <pre><code class="lang-html">&lt;button id="btn"&gt;Click me&lt;/button&gt;</code></pre>
         </div>
         <p>HTML creates the button. CSS styles it. JavaScript makes it <i>do</i> something.</p>
