@@ -229,6 +229,154 @@
     });
   }
 
+  /* ---------- global search across guides ---------- */
+  var modal = document.getElementById('searchModal');
+  var sInput = document.getElementById('searchInput');
+  var sMeta = document.getElementById('searchMeta');
+  var sList = document.getElementById('searchResults');
+  var searchBtn = document.querySelector('.search-btn');
+  var index = null;
+  var indexPromise = null;
+
+  function escHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function buildIndex() {
+    if (index) return Promise.resolve(index);
+    if (indexPromise) return indexPromise;
+    indexPromise = Promise.all([
+      fetch('html.html').then(function (r) { return r.text(); }),
+      fetch('css.html').then(function (r) { return r.text(); })
+    ]).then(function (arr) {
+      index = [];
+      var pages = [['html.html', 'HTML'], ['css.html', 'CSS']];
+      arr.forEach(function (text, i) {
+        var doc = new DOMParser().parseFromString(text, 'text/html');
+        doc.querySelectorAll('section.topic').forEach(function (sec) {
+          var h = sec.querySelector('h3');
+          index.push({
+            id: sec.id,
+            page: pages[i][0],
+            label: pages[i][1],
+            title: h ? h.textContent.replace(/\s+/g, ' ').trim() : sec.id,
+            text: sec.textContent.replace(/\s+/g, ' ').trim()
+          });
+        });
+      });
+      return index;
+    });
+    return indexPromise;
+  }
+
+  function mark(s, q) {
+    var esc = escHtml(s);
+    var i = esc.toLowerCase().indexOf(q);
+    if (i === -1) return esc;
+    return esc.slice(0, i) + '<mark>' + esc.slice(i, i + q.length) + '</mark>' + esc.slice(i + q.length);
+  }
+
+  function snippet(t, q) {
+    var i = t.text.toLowerCase().indexOf(q);
+    var start = Math.max(0, i - 55);
+    return (start > 0 ? '…' : '') + t.text.slice(start, start + 140) + '…';
+  }
+
+  function render(q) {
+    q = q.trim().toLowerCase();
+    sMeta.textContent = '';
+    if (!index) {
+      sList.innerHTML = '<li class="search-empty">Search index failed to load. Open the site over http(s) (e.g. Netlify) to enable search.</li>';
+      return;
+    }
+    if (!q) {
+      sList.innerHTML = '<li class="search-empty">Type to search all 250 HTML + CSS topics.</li>';
+      return;
+    }
+    var scored = [];
+    index.forEach(function (t) {
+      var ti = t.title.toLowerCase().indexOf(q);
+      var tx = t.text.toLowerCase().indexOf(q);
+      if (ti === -1 && tx === -1) return;
+      scored.push({ t: t, score: (ti === 0 ? 0 : (ti === -1 ? 2 : 1)) * 10 + (tx === -1 ? 0 : 4) });
+    });
+    scored.sort(function (a, b) {
+      if (a.score !== b.score) return a.score - b.score;
+      return a.t.title.localeCompare(b.t.title);
+    });
+    sMeta.textContent = scored.length + (scored.length === 1 ? ' result' : ' results');
+    if (!scored.length) {
+      sList.innerHTML = '<li class="search-empty">No matches for “' + escHtml(q) + '”.</li>';
+      return;
+    }
+    sList.innerHTML = '';
+    scored.slice(0, 24).forEach(function (r) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'search-result';
+      a.href = r.t.page + '#' + r.t.id;
+      a.innerHTML = '<span class="sr-tag">' + r.t.label + '</span>' +
+        '<span class="sr-title">' + mark(r.t.title, q) + '</span>' +
+        '<span class="sr-snip">' + mark(snippet(r.t, q), q) + '</span>';
+      li.appendChild(a);
+      sList.appendChild(li);
+    });
+  }
+
+  if (modal && sInput && sList && sMeta && searchBtn) {
+    var activeIdx = -1;
+    function setActive(items, idx) {
+      items.forEach(function (el, i) { el.classList.toggle('active', i === idx); });
+    }
+    function openSearch() {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      searchBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(function () { sInput.focus(); }, 30);
+      buildIndex().then(function () { render(sInput.value); }).catch(function () { render(''); });
+    }
+    function closeSearch() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+      searchBtn.setAttribute('aria-expanded', 'false');
+      sInput.blur();
+    }
+    searchBtn.addEventListener('click', openSearch);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeSearch();
+    });
+    sInput.addEventListener('input', function () {
+      activeIdx = -1;
+      render(sInput.value);
+    });
+    sInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+      var items = sList.querySelectorAll('.search-result');
+      if (e.key === 'ArrowDown' && items.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % items.length;
+        setActive(items, activeIdx);
+      } else if (e.key === 'ArrowUp' && items.length) {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+        setActive(items, activeIdx);
+      } else if (e.key === 'Enter' && items.length) {
+        e.preventDefault();
+        var target = items[activeIdx >= 0 ? activeIdx : 0];
+        window.location.href = target.getAttribute('href');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeSearch();
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+  }
+
   /* ---------- keyboard: Alt+/ focuses TOC search ---------- */
   document.addEventListener('keydown', function (e) {
     if (e.altKey && (e.key === '/' || e.code === 'Slash')) {
