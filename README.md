@@ -1,0 +1,95 @@
+<p align="center">
+  <img src="assets/favicon.svg" width="72" height="72" alt="DevPath logo">
+</p>
+
+<h1 align="center">DevPath</h1>
+
+<p align="center">
+  <strong>A complete, no-fluff web development roadmap.</strong><br>
+  Full HTML and CSS reference guides — every topic, distilled into something worth actually knowing.
+</p>
+
+<p align="center">
+  <a href="https://github.com/TanzirulIslam22/devpath-web/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+  <img alt="HTML topics" src="https://img.shields.io/badge/HTML%20Topics-87-orange">
+  <img alt="CSS topics" src="https://img.shields.io/badge/CSS%20Topics-163-blue">
+  <img alt="Static" src="https://img.shields.io/badge/Build-Static%20HTML%2FCSS%2FJS-0a0d12">
+</p>
+
+---
+
+## About
+
+DevPath is a self-contained learning site built to be read once and revised forever.
+No frameworks, no backend, no build step — just three static pages and clean content
+that works anywhere you can host a folder.
+
+- **Homepage** — the roadmap overview and module index.
+- **HTML Reference** — 87 topics across 16 chapters, plus a master checklist.
+- **CSS Reference** — 163 topics across 21 chapters, with full worked examples.
+
+JavaScript, TypeScript and MERN modules are planned as next chapters.
+
+## Features
+
+- Dark, developer-friendly design with syntax-highlighted code blocks
+- Fixed sidebar table of contents with live search and scroll-spy highlighting
+- One-click copy buttons on every code block
+- Reading-progress bar and back-to-top control on all guides
+- Fully responsive — mobile TOC drawer included
+- Accessibility-minded: skip links, focus-visible styles, `prefers-reduced-motion` support, semantic landmarks
+- Zero dependencies, ~5k lines of hand-written content
+
+## Quick start
+
+```bash
+# clone
+git clone https://github.com/TanzirulIslam22/devpath-web.git
+cd devpath-web
+
+# serve locally (any static server works)
+npx serve .
+```
+
+Then open `http://localhost:3000`.
+
+### Deploy to Netlify
+
+Drag-and-drop the project folder at [app.netlify.com/drop](https://app.netlify.com/drop),
+or use the included `netlify.toml` with any CI/CD hook. No build command needed.
+
+## Project structure
+
+```
+devpath-web/
+├── index.html          # homepage / roadmap overview
+├── html.html           # complete HTML reference (87 topics)
+├── css.html            # complete CSS reference (163 topics)
+├── 404.html            # not-found page
+├── assets/
+│   ├── style.css       # design system + layouts
+│   ├── main.js         # highlighter, scroll-spy, TOC filter, copy, progress
+│   └── favicon.svg     # site icon
+├── robots.txt
+├── sitemap.xml
+├── _redirects          # Netlify redirect rules
+├── netlify.toml        # Netlify build config
+└── LICENSE             # MIT
+```
+
+## Learning order
+
+1. **HTML** — structure first. Work the 16 chapters, then run the master checklist.
+2. **CSS** — when HTML feels automatic, style it. Work the 21 chapters and the full card example.
+3. **JavaScript / TypeScript / MERN** — coming soon.
+
+## Author
+
+**Tanzirul Islam** — CSE, RUET
+
+- GitHub: [TanzirulIslam22](https://github.com/TanzirulIslam22)
+- Email: [tanzirul.islam56@gmail.com](mailto:tanzirul.islam56@gmail.com)
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Tanzirul Islam.
