@@ -23,3 +23,8 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Syntax highlighter and one-click copy buttons on every code block
 - MIT license, README, 404 page, robots.txt, sitemap and Netlify config
 - Accessibility: skip links, focus-visible styles, reduced-motion support, semantic landmarks
+- SEO/social meta, Open Graph tags, favicon and JSON-LD author schema
+- Print stylesheet, custom scrollbar and small-screen responsive polish
+- Static validation CI (`scripts/validate.js`) with a GitHub Actions workflow
+- Project meta docs: changelog, roadmap, contributing guide, code of conduct, security policy, authors
+- Keyboard shortcuts: Esc closes menus/drawers, Alt+/ focuses the TOC search
