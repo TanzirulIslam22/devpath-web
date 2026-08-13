@@ -241,6 +241,30 @@
     }
   });
 
+  /* ---------- keyboard: Alt+Down/Up jump to next/previous topic ---------- */
+  var allTopics = Array.prototype.slice.call(document.querySelectorAll('.topic'));
+  if (allTopics.length) {
+    var topicIndex = function () {
+      var pos = window.scrollY + 160;
+      var idx = -1;
+      for (var i = 0; i < allTopics.length; i++) {
+        if (allTopics[i].offsetTop <= pos) idx = i;
+      }
+      return idx;
+    };
+    document.addEventListener('keydown', function (e) {
+      if (!e.altKey || !allTopics.length) return;
+      if (e.key === 'ArrowDown' || e.key === 'j') {
+        var next = allTopics[topicIndex() + 1];
+        if (next) { e.preventDefault(); next.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+      if (e.key === 'ArrowUp' || e.key === 'k') {
+        var prev = allTopics[topicIndex() - 1];
+        if (prev) { e.preventDefault(); prev.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+    });
+  }
+
   /* ---------- console greeting ---------- */
   console.log('%c<DevPath/>', 'color:#6fc2a4;font-family:monospace;font-size:16px;font-weight:bold;');
   console.log('Full HTML (87 topics) and CSS (163 topics) references. Open the guides from the nav.');
