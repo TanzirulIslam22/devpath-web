@@ -14,6 +14,7 @@
   --string:#c6a2e8;
   --blue:#8db4e0;
   --danger:#e2786a;
+  --accent:var(--tag);
   --mono:'JetBrains Mono', ui-monospace, monospace;
   --sans:'Manrope', -apple-system, sans-serif;
   --radius:10px;
@@ -64,6 +65,9 @@ a{color:inherit;text-decoration:none;}
   transition:top 0.2s ease;
 }
 .skip-link:focus{top:14px;}
+
+/* visually-hidden live region */
+.sr-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 
 /* print */
 @media print{
@@ -230,6 +234,9 @@ footer .foot-tag .tagname{color:var(--tag-dim);}
 footer .foot-name{font-family:var(--mono);font-size:0.78rem;color:var(--text-dim);}
 footer .foot-name a{color:var(--text-dim);text-decoration:none;border-bottom:1px dotted var(--border-strong);transition:color .15s;}
 footer .foot-name a:hover{color:var(--accent);}
+footer .foot-links{display:flex;gap:18px;}
+footer .foot-links a{font-family:var(--mono);font-size:0.78rem;color:var(--text-dim);transition:color .15s;}
+footer .foot-links a:hover{color:var(--tag);}
 footer.guide-footer{margin-top:0;border-top:1px solid var(--border-soft);padding:28px 24px;justify-content:center;}
 
 /* ============================================================
@@ -421,3 +428,20 @@ code.ic{
 }
 .g-progress .p-bar{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;}
 .g-progress .p-fill{height:100%;width:0;background:var(--tag);border-radius:3px;transition:width 0.2s ease;}
+
+h1,h2,h3{text-wrap:balance;}
+
+@media(max-width:520px){
+  .headline{font-size:1.9rem !important;}
+  .hero-stats{grid-template-columns:repeat(2,1fr) !important;}
+  .stat b{font-size:1.7rem !important;}
+  #toTop{right:14px;bottom:14px;width:40px;height:40px;}
+  .editor{font-size:0.72rem;}
+  .g-progress span{display:none;}
+  .g-meta{display:block;margin-top:6px;line-height:1.7;}
+  footer{flex-direction:column;text-align:center;}
+  .foot-links{justify-content:center;flex-wrap:wrap;}
+}
+@media(min-width:521px){
+  .g-meta{display:inline;}
+}
