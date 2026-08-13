@@ -51,6 +51,25 @@ a{color:inherit;text-decoration:none;}
 .attrname{color:var(--attr);}
 .strval{color:var(--string);}
 
+/* skip link */
+.skip-link{
+  position:fixed;top:-60px;left:16px;z-index:200;
+  font-family:var(--mono);font-size:0.82rem;color:var(--bg);
+  background:var(--tag);padding:10px 16px;border-radius:6px;
+  transition:top 0.2s ease;
+}
+.skip-link:focus{top:14px;}
+
+/* print */
+@media print{
+  .site-nav,.toc,.g-backdrop,#toTop,.copy-btn,.g-progress,.guide-cta,footer,.p-nav{display:none !important;}
+  .guide{grid-template-columns:1fr;padding-top:20px;}
+  body{background:#fff;color:#000;}
+  code,pre,.topic,.t-card{color:#000 !important;background:#f4f4f4 !important;border-color:#ccc !important;box-shadow:none !important;}
+  .t-tags,.t-num{color:#444 !important;}
+  a{color:#000 !important;}
+}
+
 /* ---------- NAV ---------- */
 header.site-nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
