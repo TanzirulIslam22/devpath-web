@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevPath — Complete Web Development Roadmap</title>
+<meta name="description" content="A complete, no-fluff web development roadmap — full HTML and CSS reference guides, built for revision. JavaScript, TypeScript and MERN coming next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="punct">&lt;</span>DevPath<span class="punct">/&gt;</span></a>
+    <nav class="links">
+      <a href="index.html" class="active">home</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html">CSS</a>
+      <a class="soon">JS</a>
+      <a class="soon">TS</a>
+      <a class="soon">MERN</a>
+    </nav>
+    <button class="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+<nav class="mobile">
+  <a href="index.html">home</a>
+  <a href="html.html">HTML — complete guide</a>
+  <a href="css.html">CSS — complete guide</a>
+  <a class="soon">JavaScript — coming soon</a>
+  <a class="soon">TypeScript — coming soon</a>
+  <a class="soon">MERN — coming soon</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow">structure before style</div>
+      <h1 class="headline">Learn web development the way<br>browsers actually <span class="accent">read it.</span></h1>
+      <p class="hero-sub">A complete, no-fluff roadmap. Full HTML and CSS references — every topic, distilled into something worth actually knowing. Built for learning once, revising forever.</p>
+      <div class="hero-actions">
+        <a href="html.html" class="btn btn-primary">Start with HTML</a>
+        <a href="css.html" class="btn btn-ghost">Then CSS →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>70+</b><span>HTML topics</span></div>
+        <div class="stat"><b>165</b><span>CSS topics</span></div>
+        <div class="stat"><b>0</b><span>fluff included</span></div>
+      </div>
+    </div>
+
+    <div class="editor">
+      <div class="editor-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="editor-file">index.html</span>
+      </div>
+      <div class="editor-body">
+        <div class="line"><span class="ln">1</span><span class="punct">&lt;!DOCTYPE </span><span class="tagname">html</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">2</span><span class="punct">&lt;</span><span class="tagname">html</span> <span class="attrname">lang</span><span class="punct">=</span><span class="strval">"en"</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">3</span>&nbsp;&nbsp;<span class="punct">&lt;</span><span class="tagname">head</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">4</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="punct">&lt;</span><span class="tagname">meta</span> <span class="attrname">charset</span><span class="punct">=</span><span class="strval">"UTF-8"</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="punct">&lt;</span><span class="tagname">title</span><span class="punct">&gt;</span>Roadmap<span class="punct">&lt;/</span><span class="tagname">title</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">6</span>&nbsp;&nbsp;<span class="punct">&lt;/</span><span class="tagname">head</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">7</span>&nbsp;&nbsp;<span class="punct">&lt;</span><span class="tagname">body</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">8</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="punct">&lt;</span><span class="tagname">h1</span><span class="punct">&gt;</span><span class="code-h1">Structure, not decoration.</span><span class="punct">&lt;/</span><span class="tagname">h1</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">9</span>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">&lt;!-- CSS and JS build on top of this --&gt;</span></div>
+        <div class="line"><span class="ln">10</span>&nbsp;&nbsp;<span class="punct">&lt;/</span><span class="tagname">body</span><span class="punct">&gt;</span></div>
+        <div class="line"><span class="ln">11</span><span class="punct">&lt;/</span><span class="tagname">html</span><span class="punct">&gt;</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH -->
+  <section id="path" class="path-section">
+    <div class="wrap">
+      <div class="path-label">// the full route, in order</div>
+      <div class="path-track">
+        <div class="path-step"><a href="html.html" class="path-chip done">HTML</a><span class="path-arrow">→</span></div>
+        <div class="path-step"><a href="css.html" class="path-chip done">CSS</a><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Responsive Design</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">JavaScript</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">DOM</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Git / GitHub</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">React</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Node + Express</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Mongo / Postgres</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">REST APIs</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Auth</span><span class="path-arrow">→</span></div>
+        <div class="path-step"><span class="path-chip">Deployment</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="section wrap">
+    <div class="tag-open">&lt;section <span class="attrname">id</span>=<span class="strval">"modules"</span>&gt;</div>
+    <h2 class="section-title">The modules. One page each.</h2>
+    <p class="section-desc">Every guide is a single long reference page — scroll it, search it, revise it months later. HTML and CSS are complete; the rest land here as you go.</p>
+
+    <div class="module-grid">
+      <a href="html.html" class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon">&lt;html&gt;</span>
+          <span class="mod-status">complete</span>
+        </div>
+        <h3 class="mod-title">HTML — the full guide</h3>
+        <p class="mod-desc">Fundamentals, elements and attributes, all text semantics, links, images, responsive images, lists, tables, forms (every input type and attribute), validation, semantic HTML, accessibility and ARIA, head &amp; meta, SEO, performance, security, mistakes, deprecated tags, the DOM — and your master checklist.</p>
+        <div class="mod-topics">
+          <span class="chip">70+ topics</span><span class="chip">master checklist</span><span class="chip">code examples</span>
+        </div>
+        <span class="mod-cta">Open guide →</span>
+      </a>
+
+      <a href="css.html" class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon">{css}</span>
+          <span class="mod-status">complete</span>
+        </div>
+        <h3 class="mod-title">CSS — the full guide</h3>
+        <p class="mod-desc">Syntax, selectors, combinators, specificity, cascade, inheritance, colors, units, the box model, Flexbox end to end, Grid end to end, positioning, typography, gradients, variables, pseudo-classes, pseudo-elements, transitions, transforms, animations, responsive design, container queries, modern CSS, architecture, and how to debug.</p>
+        <div class="mod-topics">
+          <span class="chip">165 topics</span><span class="chip">complete card example</span><span class="chip">learning order</span>
+        </div>
+        <span class="mod-cta">Open guide →</span>
+      </a>
+
+      <div class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon">() =&gt; {}</span>
+          <span class="mod-status soon">coming next</span>
+        </div>
+        <h3 class="mod-title">JavaScript</h3>
+        <p class="mod-desc">Syntax, types, functions, scope, closures, arrays, objects, the DOM, events, fetch, async/await, and more — built on top of the HTML and CSS here.</p>
+        <div class="mod-topics">
+          <span class="chip">planned</span>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon">TS</span>
+          <span class="mod-status soon">coming later</span>
+        </div>
+        <h3 class="mod-title">TypeScript</h3>
+        <p class="mod-desc">Static types on top of JavaScript. Interfaces, generics, unions, and practical patterns for real projects.</p>
+        <div class="mod-topics">
+          <span class="chip">planned</span>
+        </div>
+      </div>
+
+      <div class="mod-card">
+        <div class="mod-top">
+          <span class="mod-icon">MERN</span>
+          <span class="mod-status soon">coming later</span>
+        </div>
+        <h3 class="mod-title">MERN Stack</h3>
+        <p class="mod-desc">React, Node + Express, MongoDB / PostgreSQL, REST APIs, authentication, and deployment — the full-stack route after the foundations are solid.</p>
+        <div class="mod-topics">
+          <span class="chip">planned</span>
+        </div>
+      </div>
+    </div>
+    <div class="tag-close">&lt;/section&gt;</div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-final">
+    <h2>Foundations first. Everything else follows.</h2>
+    <p>Open the HTML guide. Work through it. When the master checklist feels automatic, move to CSS — then JavaScript when it's ready.</p>
+    <a href="html.html" class="btn btn-primary">Start the HTML guide</a>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-tag">&lt;<span class="tagname">/html</span>&gt; <span class="punct">— no backend, just content</span></div>
+  <div class="foot-name">made by <a href="mailto:tanzirul.islam56@gmail.com">Tanzirul Islam</a> · CSE, RUET</div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

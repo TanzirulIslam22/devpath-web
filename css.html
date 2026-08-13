@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS — The Complete Reference | DevPath</title>
+<meta name="description" content="Every CSS topic you need — syntax, selectors, combinators, specificity, cascade, box model, Flexbox, Grid, positioning, typography, colors, units, variables, pseudo-classes, pseudo-elements, transitions, transforms, animations, responsive design, modern CSS and debugging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="punct">&lt;</span>DevPath<span class="punct">/&gt;</span></a>
+    <nav class="links">
+      <a href="index.html">home</a>
+      <a href="html.html">HTML</a>
+      <a href="css.html" class="active">CSS</a>
+      <a class="soon">JS</a>
+      <a class="soon">TS</a>
+      <a class="soon">MERN</a>
+    </nav>
+    <button class="menu-btn" aria-label="Toggle menu">&#9776;</button>
+  </div>
+</header>
+<nav class="mobile">
+  <a href="index.html">home</a>
+  <a href="html.html">HTML — complete guide</a>
+  <a href="css.html">CSS — complete guide</a>
+  <a class="soon">JavaScript — coming soon</a>
+  <a class="soon">TypeScript — coming soon</a>
+  <a class="soon">MERN — coming soon</a>
+</nav>
+
+<div class="guide">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="g-side">
+    <nav class="toc" aria-label="CSS table of contents">
+      <div class="toc-head"><span>table of contents</span><span>CSS</span></div>
+      <div class="toc-search"><input id="tocSearch" type="text" placeholder="filter topics…" autocomplete="off"></div>
+      <div class="toc-list">
+        <div class="toc-group">
+          <p class="toc-ch">01 · Basics</p>
+          <a class="toc-link" href="#c1">What is CSS?</a>
+          <a class="toc-link" href="#c2">Ways to add CSS</a>
+          <a class="toc-link" href="#c3">Syntax</a>
+          <a class="toc-link" href="#c4">Comments</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">02 · Selectors &amp; Cascade</p>
+          <a class="toc-link" href="#c5">Basic selectors</a>
+          <a class="toc-link" href="#c6">Attribute selectors</a>
+          <a class="toc-link" href="#c7">Combinators</a>
+          <a class="toc-link" href="#c8">Specificity</a>
+          <a class="toc-link" href="#c9">!important</a>
+          <a class="toc-link" href="#c10">The cascade</a>
+          <a class="toc-link" href="#c11">Inheritance</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">03 · Colors &amp; Backgrounds</p>
+          <a class="toc-link" href="#c12">Colors</a>
+          <a class="toc-link" href="#c13">Backgrounds</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">04 · Units &amp; Values</p>
+          <a class="toc-link" href="#c14">Units</a>
+          <a class="toc-link" href="#c15">calc()</a>
+          <a class="toc-link" href="#c16">min() / max() / clamp()</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">05 · Box Model</p>
+          <a class="toc-link" href="#c17">Width &amp; height</a>
+          <a class="toc-link" href="#c18">The box model</a>
+          <a class="toc-link" href="#c19">box-sizing</a>
+          <a class="toc-link" href="#c20">Margin</a>
+          <a class="toc-link" href="#c21">Padding</a>
+          <a class="toc-link" href="#c22">Border</a>
+          <a class="toc-link" href="#c23">Border radius</a>
+          <a class="toc-link" href="#c24">Outline</a>
+          <a class="toc-link" href="#c25">Overflow</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">06 · Display</p>
+          <a class="toc-link" href="#c26">display</a>
+          <a class="toc-link" href="#c27">Block vs inline</a>
+          <a class="toc-link" href="#c28">inline-block</a>
+          <a class="toc-link" href="#c29">none vs visibility</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">07 · Flexbox</p>
+          <a class="toc-link" href="#c30">Flexbox intro</a>
+          <a class="toc-link" href="#c31">flex-direction</a>
+          <a class="toc-link" href="#c32">justify-content</a>
+          <a class="toc-link" href="#c33">align-items</a>
+          <a class="toc-link" href="#c34">gap</a>
+          <a class="toc-link" href="#c35">flex-wrap</a>
+          <a class="toc-link" href="#c36">align-content</a>
+          <a class="toc-link" href="#c37">Flex item properties</a>
+          <a class="toc-link" href="#c38">order</a>
+          <a class="toc-link" href="#c39">align-self</a>
+          <a class="toc-link" href="#c40">Perfect centering</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">08 · Grid</p>
+          <a class="toc-link" href="#c41">Grid intro</a>
+          <a class="toc-link" href="#c42">grid-template-columns</a>
+          <a class="toc-link" href="#c43">repeat()</a>
+          <a class="toc-link" href="#c44">Grid gap</a>
+          <a class="toc-link" href="#c45">Grid rows</a>
+          <a class="toc-link" href="#c46">Spanning</a>
+          <a class="toc-link" href="#c47">Grid areas</a>
+          <a class="toc-link" href="#c48">Responsive grid</a>
+          <a class="toc-link" href="#c49">minmax()</a>
+          <a class="toc-link" href="#c50">auto-fit vs auto-fill</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">09 · Positioning</p>
+          <a class="toc-link" href="#c51">position</a>
+          <a class="toc-link" href="#c52">relative</a>
+          <a class="toc-link" href="#c53">absolute</a>
+          <a class="toc-link" href="#c54">fixed</a>
+          <a class="toc-link" href="#c55">sticky</a>
+          <a class="toc-link" href="#c56">top / right / bottom / left</a>
+          <a class="toc-link" href="#c57">z-index</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">10 · Typography</p>
+          <a class="toc-link" href="#c58">Typography properties</a>
+          <a class="toc-link" href="#c59">font-family</a>
+          <a class="toc-link" href="#c60">Web fonts</a>
+          <a class="toc-link" href="#c61">font-weight</a>
+          <a class="toc-link" href="#c62">line-height</a>
+          <a class="toc-link" href="#c63">text-align</a>
+          <a class="toc-link" href="#c64">text-decoration</a>
+          <a class="toc-link" href="#c65">text-transform</a>
+          <a class="toc-link" href="#c66">letter-spacing</a>
+          <a class="toc-link" href="#c67">text-shadow</a>
+          <a class="toc-link" href="#c68">text-overflow</a>
+          <a class="toc-link" href="#c69">Lists</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">11 · Images &amp; Opacity</p>
+          <a class="toc-link" href="#c70">Images</a>
+          <a class="toc-link" href="#c71">object-fit</a>
+          <a class="toc-link" href="#c72">object-position</a>
+          <a class="toc-link" href="#c73">Opacity</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">12 · Visual Effects</p>
+          <a class="toc-link" href="#c74">Linear gradients</a>
+          <a class="toc-link" href="#c75">Radial gradients</a>
+          <a class="toc-link" href="#c76">Conic gradients</a>
+          <a class="toc-link" href="#c77">box-shadow</a>
+          <a class="toc-link" href="#c78">filter</a>
+          <a class="toc-link" href="#c79">backdrop-filter</a>
+          <a class="toc-link" href="#c80">mix-blend-mode</a>
+          <a class="toc-link" href="#c81">clip-path</a>
+          <a class="toc-link" href="#c82">mask</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">13 · CSS Variables</p>
+          <a class="toc-link" href="#c83">Variables</a>
+          <a class="toc-link" href="#c84">Variable fallback</a>
+          <a class="toc-link" href="#c85">Dark mode pattern</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">14 · Pseudo-classes</p>
+          <a class="toc-link" href="#c86">State: hover / active / focus</a>
+          <a class="toc-link" href="#c87">Structural pseudo-classes</a>
+          <a class="toc-link" href="#c88">:nth-child()</a>
+          <a class="toc-link" href="#c89">:not()</a>
+          <a class="toc-link" href="#c90">:is()</a>
+          <a class="toc-link" href="#c91">:where()</a>
+          <a class="toc-link" href="#c92">:has()</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">15 · Pseudo-elements</p>
+          <a class="toc-link" href="#c93">Pseudo-elements intro</a>
+          <a class="toc-link" href="#c94">::before</a>
+          <a class="toc-link" href="#c95">::after</a>
+          <a class="toc-link" href="#c96">::selection</a>
+          <a class="toc-link" href="#c97">::placeholder</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">16 · Forms &amp; Interaction</p>
+          <a class="toc-link" href="#c98">Styling forms</a>
+          <a class="toc-link" href="#c99">Form states</a>
+          <a class="toc-link" href="#c100">cursor</a>
+          <a class="toc-link" href="#c101">pointer-events</a>
+          <a class="toc-link" href="#c102">user-select</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">17 · Motion</p>
+          <a class="toc-link" href="#c103">Transitions</a>
+          <a class="toc-link" href="#c104">Transition shorthand</a>
+          <a class="toc-link" href="#c105">transform</a>
+          <a class="toc-link" href="#c106">transform-origin</a>
+          <a class="toc-link" href="#c107">@keyframes</a>
+          <a class="toc-link" href="#c108">Animation properties</a>
+          <a class="toc-link" href="#c109">Timing functions</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">18 · Responsive</p>
+          <a class="toc-link" href="#c110">Responsive design</a>
+          <a class="toc-link" href="#c111">Media queries</a>
+          <a class="toc-link" href="#c112">Mobile-first</a>
+          <a class="toc-link" href="#c113">Responsive container</a>
+          <a class="toc-link" href="#c114">scroll-behavior</a>
+          <a class="toc-link" href="#c115">Scroll snap</a>
+          <a class="toc-link" href="#c116">Scrollbars</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">19 · Modern CSS</p>
+          <a class="toc-link" href="#c117">Logical properties</a>
+          <a class="toc-link" href="#c118">inset</a>
+          <a class="toc-link" href="#c119">aspect-ratio</a>
+          <a class="toc-link" href="#c120">Card image pattern</a>
+          <a class="toc-link" href="#c121">CSS functions</a>
+          <a class="toc-link" href="#c122">attr()</a>
+          <a class="toc-link" href="#c123">CSS nesting</a>
+          <a class="toc-link" href="#c124">@media</a>
+          <a class="toc-link" href="#c125">@supports</a>
+          <a class="toc-link" href="#c126">@font-face</a>
+          <a class="toc-link" href="#c127">@import</a>
+          <a class="toc-link" href="#c128">CSS reset</a>
+          <a class="toc-link" href="#c129">margin-inline: auto</a>
+          <a class="toc-link" href="#c130">Centering with grid</a>
+          <a class="toc-link" href="#c131">place-items / place-content / place-self</a>
+          <a class="toc-link" href="#c132">overflow-wrap</a>
+          <a class="toc-link" href="#c133">white-space</a>
+          <a class="toc-link" href="#c134">Tables in CSS</a>
+          <a class="toc-link" href="#c135">currentColor</a>
+          <a class="toc-link" href="#c136">inherit / initial / unset / revert</a>
+          <a class="toc-link" href="#c137">all</a>
+          <a class="toc-link" href="#c138">content-visibility</a>
+          <a class="toc-link" href="#c139">Containment</a>
+          <a class="toc-link" href="#c140">Counters</a>
+          <a class="toc-link" href="#c141">accent-color</a>
+          <a class="toc-link" href="#c142">appearance</a>
+          <a class="toc-link" href="#c143">Accessibility CSS</a>
+          <a class="toc-link" href="#c144">Reduced motion</a>
+          <a class="toc-link" href="#c145">Dark / light preference</a>
+          <a class="toc-link" href="#c146">Container queries</a>
+          <a class="toc-link" href="#c147">Cascade layers</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">20 · Architecture</p>
+          <a class="toc-link" href="#c148">CSS architecture</a>
+          <a class="toc-link" href="#c149">Utility classes</a>
+          <a class="toc-link" href="#c150">BEM</a>
+          <a class="toc-link" href="#c151">Debugging with DevTools</a>
+          <a class="toc-link" href="#c152">Inspecting the box model</a>
+          <a class="toc-link" href="#c153">Common CSS problems</a>
+          <a class="toc-link" href="#c154">Shorthand</a>
+          <a class="toc-link" href="#c155">min-width: 0</a>
+          <a class="toc-link" href="#c156">Layers of layout</a>
+        </div>
+        <div class="toc-group">
+          <p class="toc-ch">21 · Mastery</p>
+          <a class="toc-link" href="#c157">Units you must master</a>
+          <a class="toc-link" href="#c158">Properties to memorize</a>
+          <a class="toc-link" href="#c159">Concepts you must master</a>
+          <a class="toc-link" href="#c160">Complete example</a>
+          <a class="toc-link" href="#c161">What not to memorize</a>
+          <a class="toc-link" href="#c162">The CSS mental model</a>
+          <a class="toc-link" href="#c163">Learning order</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="g-main">
+    <button class="toc-open-btn" type="button">&#9776; Table of contents</button>
+
+    <div class="g-head">
+      <h1>CSS — the complete reference</h1>
+      <span class="g-meta">165 topics · 21 chapters</span>
+    </div>
+    <div class="g-progress"><span>reading progress</span><div class="p-bar"><div class="p-fill"></div></div><span class="p-pct">0%</span></div>
+
+    <div class="g-intro note note-ok">
+      <b>How to use this guide.</b> Work through it once in order, then treat it as a reference. You don't memorize every property — you learn <i>how CSS works</i>, master the fundamentals + Flexbox + Grid + responsive + modern CSS, and look up uncommon properties when needed.
+    </div>
+
+    <!-- ============ CH 01 ============ -->
+    <div class="chapter" id="ch1">
+      <div class="chapter-head"><span class="chapter-num">// 01</span><h2>Basics</h2></div>
+      <p class="chapter-intro">CSS is the appearance layer. It cascades, it inherits, and it's more powerful than beginners think.</p>
+
+      <section class="topic" id="c1">
+        <div class="topic-head"><span class="t-num">01</span><h3>What is CSS?</h3></div>
+        <p><b>CSS = Cascading Style Sheets</b>. It controls the appearance and layout of HTML.</p>
+        <ul>
+          <li><b>HTML</b> → structure</li>
+          <li><b>CSS</b> → appearance / layout</li>
+          <li><b>JavaScript</b> → behavior</li>
+        </ul>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">h1 {
+  color: blue;
+  font-size: 40px;
+}</code></pre>
+        </div>
+        <p>Result: every <code class="ic">&lt;h1&gt;</code> turns blue and 40px.</p>
+      </section>
+
+      <section class="topic" id="c2">
+        <div class="topic-head"><span class="t-num">02</span><h3>Ways to add CSS</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;!-- inline: on the element --&gt;
+&lt;h1 style="color: red;"&gt;Hello&lt;/h1&gt;
+
+&lt;!-- internal: a style block in the head --&gt;
+&lt;style&gt;h1 { color: red; }&lt;/style&gt;
+
+&lt;!-- external: linked stylesheet (BEST) --&gt;
+&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+        </div>
+        <p><b>External CSS</b> is the professional choice — it separates concerns and caches well. Inline is fine for quick tests, avoid it in real projects.</p>
+      </section>
+
+      <section class="topic" id="c3">
+        <div class="topic-head"><span class="t-num">03</span><h3>Syntax</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">selector {
+  property: value;
+}</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p {
+  color: red;    /* selector: p, property: color, value: red */
+  font-size: 20px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c4">
+        <div class="topic-head"><span class="t-num">04</span><h3>Comments</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* This is a CSS comment */
+
+p {
+  color: red;
+}</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 02 ============ -->
+    <div class="chapter" id="ch2">
+      <div class="chapter-head"><span class="chapter-num">// 02</span><h2>Selectors &amp; Cascade</h2></div>
+      <p class="chapter-intro">How you target elements — and how the browser decides which rule wins.</p>
+
+      <section class="topic" id="c5">
+        <div class="topic-head"><span class="t-num">05</span><h3>Basic selectors</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p { }        /* element selector: all &lt;p&gt; */
+.text { }     /* class selector: class="text" */
+#title { }    /* id selector: id="title" (unique) */
+* { }         /* universal: everything */
+h1, h2, p { } /* grouping */</code></pre>
+        </div>
+        <p>IDs should be unique; classes are reusable. This is one of the most important topics in CSS.</p>
+      </section>
+
+      <section class="topic" id="c6">
+        <div class="topic-head"><span class="t-num">06</span><h3>Attribute selectors</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">input[type="text"] { }    /* exact attribute value */
+a[target] { }             /* has the attribute */
+input[required] { }       /* has the attribute */
+input[type="email"] { }   /* specific value */
+
+[attr]            /* present */
+[attr="value"]    /* equals */
+[attr^="value"]   /* starts with */
+[attr$="value"]   /* ends with */
+[attr*="value"]   /* contains */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c7">
+        <div class="topic-head"><span class="t-num">07</span><h3>Combinators</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* descendant: any p inside div */
+div p { }
+
+/* child: direct children only */
+div &gt; p { }
+
+/* adjacent sibling: first p right after h1 */
+h1 + p { }
+
+/* general sibling: all p after h1 */
+h1 ~ p { }</code></pre>
+        </div>
+        <p><code class="ic">div p</code> selects any depth; <code class="ic">div &gt; p</code> only direct children.</p>
+      </section>
+
+      <section class="topic" id="c8">
+        <div class="topic-head"><span class="t-num">08</span><h3>Specificity</h3></div>
+        <p>When multiple rules target the same element, <b>specificity</b> decides the winner:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p { color: blue; }        /* low */
+.text { color: green; }   /* mid */
+#title { color: red; }    /* high */</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;p id="title" class="text"&gt;Hello&lt;/p&gt;</code></pre>
+        </div>
+        <p>Priority: <code class="ic">!important</code> → inline → ID → class/attribute/pseudo-class → element/pseudo-element. The result here is <b>red</b>.</p>
+      </section>
+
+      <section class="topic" id="c9">
+        <div class="topic-head"><span class="t-num">09</span><h3>!important</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p {
+  color: red !important;
+}</code></pre>
+        </div>
+        <p>Forces the declaration to win. It's a sledgehammer — <b>avoid using it routinely</b>. Reach for it only to override third-party or framework styles.</p>
+      </section>
+
+      <section class="topic" id="c10">
+        <div class="topic-head"><span class="t-num">10</span><h3>The cascade</h3></div>
+        <p>"Cascading" is the reason the name exists — many rules combine into one result. With <b>equal specificity, the later rule wins</b>:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p { color: red; }
+p { color: blue; }   /* blue wins — it comes later */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c11">
+        <div class="topic-head"><span class="t-num">11</span><h3>Inheritance</h3></div>
+        <p>Some properties flow down to children (like <code class="ic">color</code>), others don't (like <code class="ic">border</code>):</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">body { color: blue; }  /* text inherits blue down the tree */
+
+color: inherit;  /* force: take parent's value */
+color: initial;  /* force: the default value */
+color: unset;    /* inherit if inheritable, else initial */</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 03 ============ -->
+    <div class="chapter" id="ch3">
+      <div class="chapter-head"><span class="chapter-num">// 03</span><h2>Colors &amp; Backgrounds</h2></div>
+      <p class="chapter-intro">The visual vocabulary — every way to write a color, and everything a background can do.</p>
+
+      <section class="topic" id="c12">
+        <div class="topic-head"><span class="t-num">12</span><h3>Colors</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">color: red;                  /* named */
+color: #ff0000;              /* hex */
+color: #f00;                 /* hex shorthand */
+color: rgb(255, 0, 0);       /* rgb */
+color: rgba(255, 0, 0, 0.5); /* rgba: alpha 0-1 */
+color: hsl(0, 100%, 50%);    /* hsl: hue, saturation, lightness */
+color: hsla(0, 100%, 50%, 0.5);
+color: rgb(255 0 0 / 50%);   /* modern space syntax */</code></pre>
+        </div>
+        <p>All of these are the same red. HSL is the most human-readable for building palettes.</p>
+      </section>
+
+      <section class="topic" id="c13">
+        <div class="topic-head"><span class="t-num">13</span><h3>Backgrounds</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  background-color: lightblue;          /* solid color */
+  background-image: url("image.jpg");   /* image */
+  background-repeat: no-repeat;         /* repeat / no-repeat / repeat-x / repeat-y */
+  background-position: center;          /* center / top / 10px 20px */
+  background-size: cover;               /* cover / contain / 100% 100% */
+}
+
+/* shorthand */
+.box {
+  background: url("image.jpg") center / cover no-repeat;
+}</code></pre>
+        </div>
+        <p><code class="ic">cover</code> fills without stretching (crops); <code class="ic">contain</code> fits the whole image (letterboxes).</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 04 ============ -->
+    <div class="chapter" id="ch4">
+      <div class="chapter-head"><span class="chapter-num">// 04</span><h2>Units &amp; Values</h2></div>
+      <p class="chapter-intro">Pixels are only the beginning. Relative and viewport units make layouts flexible.</p>
+
+      <section class="topic" id="c14">
+        <div class="topic-head"><span class="t-num">14</span><h3>Units</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* absolute */
+font-size: 20px;
+
+/* relative */
+width: 50%;              /* % of the parent */
+font-size: 2em;          /* relative to parent font-size */
+font-size: 2rem;         /* relative to ROOT font-size — great for scalable layouts */
+
+/* viewport */
+width: 50vw;             /* 50% of viewport width */
+height: 50vh;            /* 50% of viewport height */
+vmin  vmax
+
+/* modern dynamic viewport units */
+min-height: 100dvh;      /* svh / lvh / dvh */</code></pre>
+        </div>
+        <p><code class="ic">rem</code> is the safest bet for scalable, consistent spacing and type.</p>
+      </section>
+
+      <section class="topic" id="c15">
+        <div class="topic-head"><span class="t-num">15</span><h3>calc()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">width: calc(100% - 40px);   /* mix units freely */
+width: calc(100% - 2rem);</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c16">
+        <div class="topic-head"><span class="t-num">16</span><h3>min() / max() / clamp()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">width: min(90%, 1200px);            /* the smaller of the two */
+width: max(300px, 50%);             /* the larger of the two */
+font-size: clamp(2rem, 5vw, 5rem);  /* minimum → preferred → maximum */
+
+/* responsive typography in one line */
+h1 { font-size: clamp(2rem, 5vw, 5rem); }</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 05 ============ -->
+    <div class="chapter" id="ch5">
+      <div class="chapter-head"><span class="chapter-num">// 05</span><h2>Box Model</h2></div>
+      <p class="chapter-intro">Every element is a box. Master this before anything else.</p>
+
+      <section class="topic" id="c17">
+        <div class="topic-head"><span class="t-num">17</span><h3>Width &amp; height</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { width: 300px; height: 200px; }
+.box { max-width: 1200px; min-width: 300px; }
+.box { min-height: 500px; max-height: 800px; }</code></pre>
+        </div>
+        <p>Use <code class="ic">max-width</code> + <code class="ic">%</code> widths for fluid layouts; let height be driven by content.</p>
+      </section>
+
+      <section class="topic" id="c18">
+        <div class="topic-head"><span class="t-num">18</span><h3>The box model</h3></div>
+        <p>From inside out: <b>content → padding → border → margin</b>.</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  width: 300px;
+  padding: 20px;      /* space inside, around content */
+  border: 5px solid black;
+  margin: 30px;       /* space outside, between boxes */
+}</code></pre>
+        </div>
+        <p>One of the <b>most important concepts in CSS</b> — DevTools lets you visualize all four layers.</p>
+      </section>
+
+      <section class="topic" id="c19">
+        <div class="topic-head"><span class="t-num">19</span><h3>box-sizing</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">box-sizing: content-box;   /* default: width = content only */
+box-sizing: border-box;    /* width = content + padding + border */
+
+/* recommended global reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre>
+        </div>
+        <p>With <code class="ic">border-box</code>, a declared <code class="ic">width: 300px</code> stays 300px no matter the padding/border. Life gets dramatically easier.</p>
+      </section>
+
+      <section class="topic" id="c20">
+        <div class="topic-head"><span class="t-num">20</span><h3>Margin</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { margin: 20px; }              /* all sides */
+.box { margin: 10px 20px 30px 40px; } /* top right bottom left */
+.box { margin: 10px 20px; }          /* vertical horizontal */
+
+margin-top / margin-right / margin-bottom / margin-left</code></pre>
+        </div>
+        <div class="note note-warn"><b>Margin collapse:</b> vertical margins between siblings can collapse into the larger of the two. It surprises beginners — remember it when spacing feels "wrong".</div>
+      </section>
+
+      <section class="topic" id="c21">
+        <div class="topic-head"><span class="t-num">21</span><h3>Padding</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { padding: 20px; }
+.box { padding: 10px 20px; }   /* top/bottom 10px, left/right 20px */
+.box { padding: 10px 20px 30px 40px; }</code></pre>
+        </div>
+        <p>Padding is <i>inside</i> the border — it pushes content inward.</p>
+      </section>
+
+      <section class="topic" id="c22">
+        <div class="topic-head"><span class="t-num">22</span><h3>Border</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">border: 1px solid black;          /* shorthand */
+
+border-width: 2px;
+border-style: solid;              /* solid / dashed / dotted / none */
+border-color: red;
+
+border-bottom: 2px solid blue;    /* one side */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c23">
+        <div class="topic-head"><span class="t-num">23</span><h3>Border radius</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">border-radius: 10px;               /* all corners */
+border-radius: 50%;                /* circle */
+border-radius: 10px 20px 30px 40px;/* top-left top-right bottom-right bottom-left */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c24">
+        <div class="topic-head"><span class="t-num">24</span><h3>Outline</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button { outline: 2px solid blue; }</code></pre>
+        </div>
+        <p>Like a border but it doesn't take layout space — perfect for focus states.</p>
+      </section>
+
+      <section class="topic" id="c25">
+        <div class="topic-head"><span class="t-num">25</span><h3>Overflow</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">overflow: visible;   /* default — content spills out */
+overflow: hidden;    /* clip */
+overflow: scroll;    /* always show scrollbars */
+overflow: auto;      /* scrollbars only when needed */
+
+.box {
+  width: 300px;
+  height: 100px;
+  overflow: auto;
+}</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 06 ============ -->
+    <div class="chapter" id="ch6">
+      <div class="chapter-head"><span class="chapter-num">// 06</span><h2>Display</h2></div>
+      <p class="chapter-intro">The switch that decides how a box behaves in the flow.</p>
+
+      <section class="topic" id="c26">
+        <div class="topic-head"><span class="t-num">26</span><h3>display</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">display: block;         /* full-width block */
+display: inline;         /* flows in text */
+display: inline-block;   /* inline but sized */
+display: none;           /* removed from layout */
+
+display: flex;           /* one-dimensional layout */
+display: grid;           /* two-dimensional layout */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c27">
+        <div class="topic-head"><span class="t-num">27</span><h3>Block vs inline</h3></div>
+        <ul>
+          <li><b>Block</b> — starts on a new line, takes available width (<code class="ic">div</code>, <code class="ic">p</code>, headings).</li>
+          <li><b>Inline</b> — flows within text, width = content (<code class="ic">span</code>, <code class="ic">a</code>, <code class="ic">strong</code>). Inline elements ignore width/height.</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="c28">
+        <div class="topic-head"><span class="t-num">28</span><h3>inline-block</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button {
+  display: inline-block;   /* sits inline, but width/height/padding work */
+  width: 120px;
+  height: 40px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c29">
+        <div class="topic-head"><span class="t-num">29</span><h3>none vs visibility</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">display: none;        /* element removed entirely — no space */
+visibility: hidden;   /* invisible BUT keeps its layout space */</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 07 ============ -->
+    <div class="chapter" id="ch7">
+      <div class="chapter-head"><span class="chapter-num">// 07</span><h2>Flexbox</h2></div>
+      <p class="chapter-intro">One-dimensional layout — a row OR a column. One of the most important CSS skills you'll learn.</p>
+
+      <section class="topic" id="c30">
+        <div class="topic-head"><span class="t-num">30</span><h3>Flexbox intro</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: flex;
+}</code></pre>
+        </div>
+        <p>That single line turns the container into a flex container and its children into flex items aligned on one axis.</p>
+      </section>
+
+      <section class="topic" id="c31">
+        <div class="topic-head"><span class="t-num">31</span><h3>flex-direction</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">flex-direction: row;            /* default: left → right */
+flex-direction: row-reverse;
+flex-direction: column;         /* top → bottom */
+flex-direction: column-reverse;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c32">
+        <div class="topic-head"><span class="t-num">32</span><h3>justify-content</h3></div>
+        <p>Aligns items along the <b>main axis</b>:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">justify-content: flex-start;   /* default */
+justify-content: flex-end;
+justify-content: center;
+justify-content: space-between; /* gaps at edges, space between */
+justify-content: space-around;
+justify-content: space-evenly;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c33">
+        <div class="topic-head"><span class="t-num">33</span><h3>align-items</h3></div>
+        <p>Aligns items along the <b>cross axis</b>:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">align-items: stretch;   /* default: fill the cross axis */
+align-items: flex-start;
+align-items: center;
+align-items: flex-end;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c34">
+        <div class="topic-head"><span class="t-num">34</span><h3>gap</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: flex;
+  gap: 20px;   /* space between items — no negative margins needed */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c35">
+        <div class="topic-head"><span class="t-num">35</span><h3>flex-wrap</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: flex;
+  flex-wrap: wrap;   /* items flow onto new lines when needed */
+}</code></pre>
+        </div>
+        <p>Essential for responsive navbars and chip rows.</p>
+      </section>
+
+      <section class="topic" id="c36">
+        <div class="topic-head"><span class="t-num">36</span><h3>align-content</h3></div>
+        <p>Aligns <b>multiple flex lines</b> (only visible when wrapping creates lines):</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">align-content: center;
+align-content: space-between;
+align-content: stretch;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c37">
+        <div class="topic-head"><span class="t-num">37</span><h3>Flex item properties</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.item { flex-grow: 1; }        /* how much extra space it takes */
+.item { flex-shrink: 1; }      /* how fast it shrinks under pressure */
+.item { flex-basis: 200px; }   /* starting size before grow/shrink */
+
+/* shorthand */
+.item { flex: 1; }            /* grow:1 shrink:1 basis:0 */
+.item { flex: 1 1 200px; }    /* grow shrink basis */</code></pre>
+        </div>
+        <p><code class="ic">flex: 1</code> on siblings = equal columns that fill the row.</p>
+      </section>
+
+      <section class="topic" id="c38">
+        <div class="topic-head"><span class="t-num">38</span><h3>order</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.item { order: 2; }   /* visual order without touching HTML */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c39">
+        <div class="topic-head"><span class="t-num">39</span><h3>align-self</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.item { align-self: flex-end; }   /* override alignment for ONE item */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c40">
+        <div class="topic-head"><span class="t-num">40</span><h3>Perfect centering</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: flex;
+  justify-content: center;   /* main axis */
+  align-items: center;       /* cross axis */
+}</code></pre>
+        </div>
+        <p>The classic two-liner. Memorize it.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 08 ============ -->
+    <div class="chapter" id="ch8">
+      <div class="chapter-head"><span class="chapter-num">// 08</span><h2>Grid</h2></div>
+      <p class="chapter-intro">Two-dimensional layout — rows AND columns at once. Extremely important for modern web development.</p>
+
+      <section class="topic" id="c41">
+        <div class="topic-head"><span class="t-num">41</span><h3>Grid intro</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: grid;
+}</code></pre>
+        </div>
+        <p><b>Flexbox</b> → one axis. <b>Grid</b> → two axes (rows + columns) simultaneously.</p>
+      </section>
+
+      <section class="topic" id="c42">
+        <div class="topic-head"><span class="t-num">42</span><h3>grid-template-columns</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">grid-template-columns: 200px 200px 200px;  /* three fixed columns */
+grid-template-columns: 1fr 1fr 1fr;         /* three flexible, equal columns */
+
+/* fr = fraction of the free space — THE grid unit */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c43">
+        <div class="topic-head"><span class="t-num">43</span><h3>repeat()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">grid-template-columns: repeat(3, 1fr);   /* 1fr 1fr 1fr */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c44">
+        <div class="topic-head"><span class="t-num">44</span><h3>Grid gap</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">gap: 20px;            /* both axes */
+row-gap: 20px;
+column-gap: 30px;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c45">
+        <div class="topic-head"><span class="t-num">45</span><h3>Grid rows</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">grid-template-rows: 100px 200px;   /* explicit row heights */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c46">
+        <div class="topic-head"><span class="t-num">46</span><h3>Spanning</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.item { grid-column: span 2; }   /* occupy 2 columns */
+.item { grid-column: 1 / 3; }    /* from line 1 to line 3 */
+.item { grid-row: span 2; }      /* occupy 2 rows */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c47">
+        <div class="topic-head"><span class="t-num">47</span><h3>Grid areas</h3></div>
+        <p>Name your regions — the most readable way to build a page skeleton:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c48">
+        <div class="topic-head"><span class="t-num">48</span><h3>Responsive grid</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}</code></pre>
+        </div>
+        <p>This single rule adapts the column count to available space automatically. Card grids everywhere use it.</p>
+      </section>
+
+      <section class="topic" id="c49">
+        <div class="topic-head"><span class="t-num">49</span><h3>minmax()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">grid-template-columns: repeat(3, minmax(200px, 1fr));
+/* each column at least 200px, then grow equally */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c50">
+        <div class="topic-head"><span class="t-num">50</span><h3>auto-fit vs auto-fill</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">repeat(auto-fit, minmax(250px, 1fr));  /* collapses empty tracks, stretches content */
+repeat(auto-fill, minmax(250px, 1fr));  /* keeps empty tracks at min size */</code></pre>
+        </div>
+        <p><code class="ic">auto-fit</code> is what you want for content grids in almost all cases.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 09 ============ -->
+    <div class="chapter" id="ch9">
+      <div class="chapter-head"><span class="chapter-num">// 09</span><h2>Positioning</h2></div>
+      <p class="chapter-intro">Taking boxes out of the normal flow, on purpose.</p>
+
+      <section class="topic" id="c51">
+        <div class="topic-head"><span class="t-num">51</span><h3>position</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">position: static;    /* default: normal flow */
+position: relative;  /* offset from its normal spot */
+position: absolute;  /* offset from nearest positioned ancestor */
+position: fixed;     /* offset from the viewport */
+position: sticky;    /* relative until it hits a threshold, then fixed */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c52">
+        <div class="topic-head"><span class="t-num">52</span><h3>relative</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  position: relative;   /* ALSO: becomes the anchor for absolute children */
+  top: 10px;
+  left: 10px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c53">
+        <div class="topic-head"><span class="t-num">53</span><h3>absolute</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.child {
+  position: absolute;
+  top: 0;
+  right: 0;
+}</code></pre>
+        </div>
+        <p>Positioned relative to the <b>nearest positioned ancestor</b> (relative/absolute/fixed/sticky). If none exists, it anchors to the page.</p>
+      </section>
+
+      <section class="topic" id="c54">
+        <div class="topic-head"><span class="t-num">54</span><h3>fixed</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;   /* floating action buttons, chat widgets, navs */
+}</code></pre>
+        </div>
+        <p>Stays glued to the viewport while the page scrolls.</p>
+      </section>
+
+      <section class="topic" id="c55">
+        <div class="topic-head"><span class="t-num">55</span><h3>sticky</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">nav {
+  position: sticky;
+  top: 0;   /* scrolls normally, then sticks at the top */
+}</code></pre>
+        </div>
+        <p>Sticky headers, sticky table headers, sticky sidebars — all from one declaration.</p>
+      </section>
+
+      <section class="topic" id="c56">
+        <div class="topic-head"><span class="t-num">56</span><h3>top / right / bottom / left</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  position: absolute;
+  top: 20px;
+  left: 30px;
+}</code></pre>
+        </div>
+        <p>Only meaningful on positioned elements (relative/absolute/fixed/sticky).</p>
+      </section>
+
+      <section class="topic" id="c57">
+        <div class="topic-head"><span class="t-num">57</span><h3>z-index</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.modal {
+  position: fixed;
+  z-index: 1000;
+}</code></pre>
+        </div>
+        <div class="note note-warn"><b>Gotcha:</b> higher <code class="ic">z-index</code> doesn't automatically mean "on top" — <b>stacking contexts</b> (created by transform, opacity, position, etc.) trap z-index inside them. Check the ancestor chain first.</div>
+      </section>
+    </div>
+
+    <!-- ============ CH 10 ============ -->
+    <div class="chapter" id="ch10">
+      <div class="chapter-head"><span class="chapter-num">// 10</span><h2>Typography</h2></div>
+      <p class="chapter-intro">Most of a website's perceived quality is text rendering. These properties are the daily drivers.</p>
+
+      <section class="topic" id="c58">
+        <div class="topic-head"><span class="t-num">58</span><h3>Typography properties</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p {
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+  word-spacing: 1px;
+  text-align: left;
+  text-decoration: none;
+  text-transform: none;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c59">
+        <div class="topic-head"><span class="t-num">59</span><h3>font-family</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">body {
+  font-family: "Inter", Arial, sans-serif;
+  /* browser uses the first font it can load, then the next */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c60">
+        <div class="topic-head"><span class="t-num">60</span><h3>Web fonts</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">body { font-family: 'Inter', sans-serif; }</code></pre>
+        </div>
+        <p>In production, load fonts efficiently (preconnect + font-display: swap).</p>
+      </section>
+
+      <section class="topic" id="c61">
+        <div class="topic-head"><span class="t-num">61</span><h3>font-weight</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">font-weight: 100;  /* thin */
+font-weight: 400;  /* normal */
+font-weight: 500;  /* medium */
+font-weight: 600;  /* semi-bold */
+font-weight: 700;  /* bold */
+font-weight: 900;  /* black */
+font-weight: bold; /* keyword = 700 */</code></pre>
+        </div>
+        <p>The weight must actually exist in the loaded font file.</p>
+      </section>
+
+      <section class="topic" id="c62">
+        <div class="topic-head"><span class="t-num">62</span><h3>line-height</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">p { line-height: 1.6; }   /* unitless = relative to font-size — best practice */</code></pre>
+        </div>
+        <p>1.5–1.7 reads well for body text. A unitless value inherits proportionally.</p>
+      </section>
+
+      <section class="topic" id="c63">
+        <div class="topic-head"><span class="t-num">63</span><h3>text-align</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">text-align: left;     /* default */
+text-align: center;
+text-align: right;
+text-align: justify;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c64">
+        <div class="topic-head"><span class="t-num">64</span><h3>text-decoration</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">text-decoration: underline;
+text-decoration: none;   /* remove link underlines */
+text-decoration: line-through;
+text-decoration: underline wavy red;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c65">
+        <div class="topic-head"><span class="t-num">65</span><h3>text-transform</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">text-transform: uppercase;
+text-transform: lowercase;
+text-transform: capitalize;
+text-transform: none;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c66">
+        <div class="topic-head"><span class="t-num">66</span><h3>letter-spacing</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">h1 { letter-spacing: 2px; }   /* headlines */
+label { letter-spacing: 0.08em; } /* small caps labels */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c67">
+        <div class="topic-head"><span class="t-num">67</span><h3>text-shadow</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">h1 {
+  text-shadow: 2px 2px 5px gray;
+  /* offset-x offset-y blur color */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c68">
+        <div class="topic-head"><span class="t-num">68</span><h3>text-overflow</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* shows "…" when text is too long */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c69">
+        <div class="topic-head"><span class="t-num">69</span><h3>Lists</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">ul { list-style-type: square; }
+ul { list-style: none; }   /* remove bullets — used for navbars */</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 11 ============ -->
+    <div class="chapter" id="ch11">
+      <div class="chapter-head"><span class="chapter-num">// 11</span><h2>Images &amp; Opacity</h2></div>
+      <p class="chapter-intro">Making images behave inside fixed-size boxes.</p>
+
+      <section class="topic" id="c70">
+        <div class="topic-head"><span class="t-num">70</span><h3>Images</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">img {
+  width: 100%;
+  height: auto;   /* keeps aspect ratio */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c71">
+        <div class="topic-head"><span class="t-num">71</span><h3>object-fit</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;   /* fills box, crops overflow */
+}
+
+/* cover / contain / fill / none / scale-down */</code></pre>
+        </div>
+        <p><code class="ic">cover</code> is the go-to for card thumbnails and avatars.</p>
+      </section>
+
+      <section class="topic" id="c72">
+        <div class="topic-head"><span class="t-num">72</span><h3>object-position</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">img {
+  object-fit: cover;
+  object-position: center;   /* or top, 25% 75%, etc. — which part is visible */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c73">
+        <div class="topic-head"><span class="t-num">73</span><h3>Opacity</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { opacity: 0.5; }   /* 0 = invisible, 1 = fully visible */</code></pre>
+        </div>
+        <p>Opacity affects the whole element including children (unlike rgba on a background).</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 12 ============ -->
+    <div class="chapter" id="ch12">
+      <div class="chapter-head"><span class="chapter-num">// 12</span><h2>Visual Effects</h2></div>
+      <p class="chapter-intro">Gradients, shadows, filters and shape clipping — where designs stop looking "default".</p>
+
+      <section class="topic" id="c74">
+        <div class="topic-head"><span class="t-num">74</span><h3>Linear gradients</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">background: linear-gradient(red, blue);
+background: linear-gradient(to right, red, blue);
+background: linear-gradient(90deg, red, orange, yellow);</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c75">
+        <div class="topic-head"><span class="t-num">75</span><h3>Radial gradients</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">background: radial-gradient(circle, red, blue);</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c76">
+        <div class="topic-head"><span class="t-num">76</span><h3>Conic gradients</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">background: conic-gradient(red, yellow, blue, red);
+/* rotates around a center — pie-chart looks, decorative rings */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c77">
+        <div class="topic-head"><span class="t-num">77</span><h3>box-shadow</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  /* offset-x offset-y blur spread color */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c78">
+        <div class="topic-head"><span class="t-num">78</span><h3>filter</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">img { filter: grayscale(100%); }
+img:hover { filter: brightness(0.8); }
+
+/* blur() brightness() contrast() grayscale() hue-rotate()
+   invert() opacity() saturate() sepia() */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c79">
+        <div class="topic-head"><span class="t-num">79</span><h3>backdrop-filter</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.navbar {
+  background: rgb(255 255 255 / 70%);
+  backdrop-filter: blur(10px);   /* frosts whatever is BEHIND the element */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c80">
+        <div class="topic-head"><span class="t-num">80</span><h3>mix-blend-mode</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.logo { mix-blend-mode: multiply; }   /* blends with what's underneath */</code></pre>
+        </div>
+        <p>Advanced but useful for creative UI.</p>
+      </section>
+
+      <section class="topic" id="c81">
+        <div class="topic-head"><span class="t-num">81</span><h3>clip-path</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { clip-path: circle(50%); }
+.arrow {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}</code></pre>
+        </div>
+        <p>Don't memorize the syntax — remember that <code class="ic">clip-path</code> exists for custom shapes and look it up when needed.</p>
+      </section>
+
+      <section class="topic" id="c82">
+        <div class="topic-head"><span class="t-num">82</span><h3>mask</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  mask-image: linear-gradient(black, transparent);
+  /* fade a section into nothing */</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 13 ============ -->
+    <div class="chapter" id="ch13">
+      <div class="chapter-head"><span class="chapter-num">// 13</span><h2>CSS Variables</h2></div>
+      <p class="chapter-intro">Extremely important for modern development — your design tokens live here.</p>
+
+      <section class="topic" id="c83">
+        <div class="topic-head"><span class="t-num">83</span><h3>Variables</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">:root {
+  --primary-color: #2563eb;
+  --spacing: 20px;
+}
+
+button {
+  background: var(--primary-color);
+  padding: var(--spacing);
+}</code></pre>
+        </div>
+        <p>Define once in <code class="ic">:root</code>, use everywhere. Change one line, whole theme updates.</p>
+      </section>
+
+      <section class="topic" id="c84">
+        <div class="topic-head"><span class="t-num">84</span><h3>Variable fallback</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">color: var(--primary-color, blue);  /* blue if the variable is missing */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c85">
+        <div class="topic-head"><span class="t-num">85</span><h3>Dark mode pattern</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">:root {
+  --bg: white;
+  --text: black;
+}
+
+.dark {
+  --bg: #111;
+  --text: white;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}</code></pre>
+        </div>
+        <p>Flip the class (or a media query) and the whole theme follows the variables.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 14 ============ -->
+    <div class="chapter" id="ch14">
+      <div class="chapter-head"><span class="chapter-num">// 14</span><h2>Pseudo-classes</h2></div>
+      <p class="chapter-intro">Selectors based on <b>state</b> or <b>position</b> — not on what you typed in the markup.</p>
+
+      <section class="topic" id="c86">
+        <div class="topic-head"><span class="t-num">86</span><h3>State: hover / active / focus</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button:hover { background: blue; }         /* mouse over */
+button:active { transform: scale(0.95); }  /* being pressed */
+input:focus { border-color: blue; }        /* keyboard / click focus */
+
+/* best for keyboard users: only visible focus rings */
+button:focus-visible {
+  outline: 3px solid blue;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c87">
+        <div class="topic-head"><span class="t-num">87</span><h3>Structural pseudo-classes</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">:first-child
+:last-child
+:nth-child()
+:nth-of-type()
+:first-of-type
+:last-of-type
+:not()
+:is()
+:where()
+:has()</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c88">
+        <div class="topic-head"><span class="t-num">88</span><h3>:nth-child()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">li:nth-child(2) { color: red; }      /* the 2nd item */
+li:nth-child(even) { background: #eee; }  /* zebra stripes */
+li:nth-child(odd)  { background: white; }
+li:nth-child(3n + 1) { }             /* every 3rd starting at 1 */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c89">
+        <div class="topic-head"><span class="t-num">89</span><h3>:not()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button:not(.primary) {
+  background: gray;   /* all buttons EXCEPT .primary */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c90">
+        <div class="topic-head"><span class="t-num">90</span><h3>:is()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* instead of: */
+header h1, header h2, header h3 { color: blue; }
+
+/* write: */
+header :is(h1, h2, h3) { color: blue; }</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c91">
+        <div class="topic-head"><span class="t-num">91</span><h3>:where()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* like :is() but ZERO specificity — easy to override */
+:where(h1, h2, h3) { margin: 0; }</code></pre>
+        </div>
+        <p>Perfect for base/reset styles you always want to be able to override.</p>
+      </section>
+
+      <section class="topic" id="c92">
+        <div class="topic-head"><span class="t-num">92</span><h3>:has()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card:has(img) {
+  padding: 0;   /* select .card IF it contains an img */
+}</code></pre>
+        </div>
+        <p>Powerful modern selector — the browser's "parent selector".</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 15 ============ -->
+    <div class="chapter" id="ch15">
+      <div class="chapter-head"><span class="chapter-num">// 15</span><h2>Pseudo-elements</h2></div>
+      <p class="chapter-intro">Style parts of an element that don't exist in the HTML.</p>
+
+      <section class="topic" id="c93">
+        <div class="topic-head"><span class="t-num">93</span><h3>Pseudo-elements intro</h3></div>
+        <p>Pseudo-elements use <code class="ic">::</code> (pseudo-classes use <code class="ic">:</code>). The important ones:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">::before
+::after
+::first-letter
+::first-line
+::selection
+::placeholder
+::marker</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c94">
+        <div class="topic-head"><span class="t-num">94</span><h3>::before</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.title::before {
+  content: "\2605 ";   /* inserts content BEFORE the element */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c95">
+        <div class="topic-head"><span class="t-num">95</span><h3>::after</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: blue;   /* the classic "underline accent" trick */
+}</code></pre>
+        </div>
+        <div class="note note-warn"><b><code class="ic">content</code> is required</b> — an empty string is valid, but the pseudo-element won't render without it.</div>
+      </section>
+
+      <section class="topic" id="c96">
+        <div class="topic-head"><span class="t-num">96</span><h3>::selection</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">::selection {
+  background: black;
+  color: white;   /* controls highlighted-text appearance */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c97">
+        <div class="topic-head"><span class="t-num">97</span><h3>::placeholder</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">input::placeholder {
+  color: gray;
+}</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 16 ============ -->
+    <div class="chapter" id="ch16">
+      <div class="chapter-head"><span class="chapter-num">// 16</span><h2>Forms &amp; Interaction</h2></div>
+      <p class="chapter-intro">Making form controls look intentional and behave predictably.</p>
+
+      <section class="topic" id="c98">
+        <div class="topic-head"><span class="t-num">98</span><h3>Styling forms</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">input, textarea, select, button {
+  font: inherit;   /* forms don't inherit fonts by default — fix that */
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c99">
+        <div class="topic-head"><span class="t-num">99</span><h3>Form states</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">input:focus { outline: none; border-color: blue; }
+input:required { border-color: orange; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+input:valid { border-color: green; }
+input:invalid { border-color: red; }</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c100">
+        <div class="topic-head"><span class="t-num">100</span><h3>cursor</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button { cursor: pointer; }
+cursor: not-allowed;
+cursor: grab;
+cursor: wait;
+cursor: text;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c101">
+        <div class="topic-head"><span class="t-num">101</span><h3>pointer-events</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.overlay { pointer-events: none; }   /* clicks pass THROUGH it */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c102">
+        <div class="topic-head"><span class="t-num">102</span><h3>user-select</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button { user-select: none; }   /* prevent text selection */</code></pre>
+        </div>
+        <p>Don't overuse on normal text — selection is an accessibility feature.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 17 ============ -->
+    <div class="chapter" id="ch17">
+      <div class="chapter-head"><span class="chapter-num">// 17</span><h2>Motion</h2></div>
+      <p class="chapter-intro">Transitions smooth property changes; transforms move elements; animations tell stories.</p>
+
+      <section class="topic" id="c103">
+        <div class="topic-head"><span class="t-num">103</span><h3>Transitions</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button {
+  background: blue;
+  transition: background 0.3s ease;
+}
+button:hover { background: red; }  /* animates over 0.3s */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c104">
+        <div class="topic-head"><span class="t-num">104</span><h3>Transition shorthand</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">transition: all 0.3s ease;   /* everything — convenient but blunt */
+
+/* better: name the properties you animate */
+transition:
+  transform 0.3s ease,
+  background-color 0.3s ease;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c105">
+        <div class="topic-head"><span class="t-num">105</span><h3>transform</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">transform: translateX(50px);              /* move */
+transform: scale(1.2);                    /* resize */
+transform: rotate(45deg);                 /* spin */
+transform: skewX(20deg);                  /* tilt */
+
+/* combine multiple */
+transform: translateX(20px) rotate(10deg) scale(1.1);</code></pre>
+        </div>
+        <p>Transforms don't affect layout and are GPU-friendly — the go-to for smooth hover motion.</p>
+      </section>
+
+      <section class="topic" id="c106">
+        <div class="topic-head"><span class="t-num">106</span><h3>transform-origin</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box { transform-origin: center; }
+.box { transform-origin: top left; }   /* the pivot point */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c107">
+        <div class="topic-head"><span class="t-num">107</span><h3>@keyframes</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@keyframes slide {
+  from { transform: translateX(0); }
+  to   { transform: translateX(200px); }
+}
+
+.box {
+  animation: slide 2s ease infinite;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c108">
+        <div class="topic-head"><span class="t-num">108</span><h3>Animation properties</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  animation-name: slide;
+  animation-duration: 2s;
+  animation-delay: 0.5s;
+  animation-iteration-count: infinite;  /* or 3, or 1 */
+  animation-direction: alternate;       /* reverse on alternate runs */
+  animation-fill-mode: forwards;        /* keep end state */
+  animation-play-state: running;        /* or paused */
+  animation-timing-function: ease;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c109">
+        <div class="topic-head"><span class="t-num">109</span><h3>Timing functions</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">ease          /* default: slow start & end */
+linear        /* constant speed */
+ease-in       /* starts slow */
+ease-out      /* ends slow */
+ease-in-out   /* slow both ends */
+cubic-bezier(0.17, 0.67, 0.83, 0.67)  /* custom curve */</code></pre>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ CH 18 ============ -->
+    <div class="chapter" id="ch18">
+      <div class="chapter-head"><span class="chapter-num">// 18</span><h2>Responsive</h2></div>
+      <p class="chapter-intro">One page, every screen — mobile, tablet, laptop, desktop.</p>
+
+      <section class="topic" id="c110">
+        <div class="topic-head"><span class="t-num">110</span><h3>Responsive design</h3></div>
+        <p>Your toolkit:</p>
+        <ul>
+          <li>Flexible widths (<code class="ic">%</code>, <code class="ic">fr</code>, <code class="ic">min()</code>)</li>
+          <li>Flexbox &amp; Grid</li>
+          <li>Responsive units (<code class="ic">rem</code>, <code class="ic">vw/vh</code>)</li>
+          <li>Media queries</li>
+          <li>Fluid typography (<code class="ic">clamp()</code>)</li>
+          <li>Responsive images (<code class="ic">srcset</code>)</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="c111">
+        <div class="topic-head"><span class="t-num">111</span><h3>Media queries</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@media (max-width: 768px) {
+  .container { flex-direction: column; }
+}
+/* applies when the viewport is 768px or narrower */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c112">
+        <div class="topic-head"><span class="t-num">112</span><h3>Mobile-first</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card { width: 100%; }        /* base = mobile */
+
+@media (min-width: 768px) {
+  .card { width: 50%; }        /* enhance = larger screens */
+}</code></pre>
+        </div>
+        <p>Start with the mobile styles, then progressively enhance with <code class="ic">min-width</code> queries.</p>
+      </section>
+
+      <section class="topic" id="c113">
+        <div class="topic-head"><span class="t-num">113</span><h3>Responsive container</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  width: min(90%, 1200px);
+  margin-inline: auto;   /* centers horizontally */
+}
+
+/* or the classic version */
+.container {
+  max-width: 1200px;
+  width: 90%;
+  margin: 0 auto;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c114">
+        <div class="topic-head"><span class="t-num">114</span><h3>scroll-behavior</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">html { scroll-behavior: smooth; }   /* smooth anchor jumps */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c115">
+        <div class="topic-head"><span class="t-num">115</span><h3>Scroll snap</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;   /* or y / both, proximity */
+}
+.item {
+  scroll-snap-align: start;        /* items lock into place */
+}</code></pre>
+        </div>
+        <p>For carousels and horizontal gallery sections.</p>
+      </section>
+
+      <section class="topic" id="c116">
+        <div class="topic-head"><span class="t-num">116</span><h3>Scrollbars</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.box {
+  scrollbar-width: thin;   /* Firefox — simple */
+}</code></pre>
+        </div>
+        <p>WebKit pseudo-elements exist too, but support varies. Style sparingly.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 19 ============ -->
+    <div class="chapter" id="ch19">
+      <div class="chapter-head"><span class="chapter-num">// 19</span><h2>Modern CSS</h2></div>
+      <p class="chapter-intro">The CSS of today — logical directions, containers, nesting and more. Learn these and you'll write less and less hacks.</p>
+
+      <section class="topic" id="c117">
+        <div class="topic-head"><span class="t-num">117</span><h3>Logical properties</h3></div>
+        <p>Instead of physical directions (left/right), logical ones follow the writing direction:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">margin-left: 20px;        /* physical */
+margin-inline-start: 20px; /* logical — flips for RTL languages */
+
+margin-inline     /* start + end (horizontal) */
+margin-block      /* top + bottom (vertical) */
+padding-inline / padding-block
+border-inline / border-block
+inset-inline / inset-block</code></pre>
+        </div>
+        <p>Especially useful for multilingual and RTL layouts.</p>
+      </section>
+
+      <section class="topic" id="c118">
+        <div class="topic-head"><span class="t-num">118</span><h3>inset</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* instead of: */
+top: 0; right: 0; bottom: 0; left: 0;
+
+/* write: */
+inset: 0;
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c119">
+        <div class="topic-head"><span class="t-num">119</span><h3>aspect-ratio</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* height derives from width automatically */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c120">
+        <div class="topic-head"><span class="t-num">120</span><h3>Card image pattern</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* consistent crop box */
+  object-fit: cover;      /* crop instead of stretch */
+}</code></pre>
+        </div>
+        <p>The standard for card thumbnails.</p>
+      </section>
+
+      <section class="topic" id="c121">
+        <div class="topic-head"><span class="t-num">121</span><h3>CSS functions</h3></div>
+        <p>Know these by name — you'll reach for them constantly:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">var()
+calc()
+min()
+max()
+clamp()
+rgb()
+hsl()
+url()
+attr()
+
+width: calc(100% - 20px);
+font-size: clamp(1rem, 3vw, 2rem);</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c122">
+        <div class="topic-head"><span class="t-num">122</span><h3>attr()</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;div data-label="Hello"&gt;&lt;/div&gt;</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">div::before {
+  content: attr(data-label);   /* reads the attribute */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c123">
+        <div class="topic-head"><span class="t-num">123</span><h3>CSS nesting</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card {
+  padding: 20px;
+
+  &amp; h2 { color: blue; }
+
+  &amp;:hover { transform: translateY(-5px); }
+}</code></pre>
+        </div>
+        <p>Native nesting — cleaner, more readable component styles.</p>
+      </section>
+
+      <section class="topic" id="c124">
+        <div class="topic-head"><span class="t-num">124</span><h3>@media</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@media (max-width: 768px) {
+  body { font-size: 14px; }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c125">
+        <div class="topic-head"><span class="t-num">125</span><h3>@supports</h3></div>
+        <p>Feature detection — apply styles only if the browser supports something:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@supports (display: grid) {
+  .container { display: grid; }
+}</code></pre>
+        </div>
+        <p>The engine of progressive enhancement.</p>
+      </section>
+
+      <section class="topic" id="c126">
+        <div class="topic-head"><span class="t-num">126</span><h3>@font-face</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@font-face {
+  font-family: "MyFont";
+  src: url("myfont.woff2") format("woff2");
+}
+
+body { font-family: "MyFont", sans-serif; }</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c127">
+        <div class="topic-head"><span class="t-num">127</span><h3>@import</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@import url("theme.css");</code></pre>
+        </div>
+        <p>Possible, but bundlers and explicit <code class="ic">&lt;link&gt;</code> tags are generally better for performance.</p>
+      </section>
+
+      <section class="topic" id="c128">
+        <div class="topic-head"><span class="t-num">128</span><h3>CSS reset</h3></div>
+        <p>Browsers ship default styles. Start from a clean baseline:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}</code></pre>
+        </div>
+        <p>Or use an established reset/normalize instead of a custom monster.</p>
+      </section>
+
+      <section class="topic" id="c129">
+        <div class="topic-head"><span class="t-num">129</span><h3>margin-inline: auto</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  width: 80%;
+  margin-inline: auto;   /* classic horizontal centering */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c130">
+        <div class="topic-head"><span class="t-num">130</span><h3>Centering with grid</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.container {
+  display: grid;
+  place-items: center;   /* both axes at once — very convenient */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c131">
+        <div class="topic-head"><span class="t-num">131</span><h3>place-items / place-content / place-self</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">place-items: center;      /* align-items + justify-items */
+place-content: center;    /* align-content + justify-content */
+place-self: center;       /* align-self + justify-self (one item) */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c132">
+        <div class="topic-head"><span class="t-num">132</span><h3>overflow-wrap</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.text { overflow-wrap: break-word; }
+.text { word-break: break-word; }
+.text { hyphens: auto; }</code></pre>
+        </div>
+        <p>For long URLs and unbroken strings inside tight layouts.</p>
+      </section>
+
+      <section class="topic" id="c133">
+        <div class="topic-head"><span class="t-num">133</span><h3>white-space</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">white-space: nowrap;    /* no wrapping — combine with ellipsis */
+white-space: normal;    /* default */
+white-space: pre;
+white-space: pre-wrap;
+white-space: pre-line;</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c134">
+        <div class="topic-head"><span class="t-num">134</span><h3>Tables in CSS</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">table {
+  border-collapse: collapse;
+}
+td, th {
+  border: 1px solid #ddd;
+  padding: 10px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c135">
+        <div class="topic-head"><span class="t-num">135</span><h3>currentColor</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.icon { color: blue; }
+.icon svg {
+  fill: currentColor;   /* the SVG follows the parent text color */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c136">
+        <div class="topic-head"><span class="t-num">136</span><h3>inherit / initial / unset / revert</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">color: inherit;   /* take the parent's value */
+color: initial;   /* the property's default */
+color: unset;     /* inherit if inheritable, otherwise initial */
+all: revert;      /* undo author styles back to the user-agent */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c137">
+        <div class="topic-head"><span class="t-num">137</span><h3>all</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button { all: unset; }   /* wipe every style — use carefully */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c138">
+        <div class="topic-head"><span class="t-num">138</span><h3>content-visibility</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.section {
+  content-visibility: auto;   /* skip rendering work for off-screen content */
+}</code></pre>
+        </div>
+        <p>A performance tool for long pages. Use intentionally, not blindly.</p>
+      </section>
+
+      <section class="topic" id="c139">
+        <div class="topic-head"><span class="t-num">139</span><h3>Containment</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card {
+  contain: layout paint;   /* isolate layout & painting work */
+}</code></pre>
+        </div>
+        <p>Advanced — useful in large, complex interfaces.</p>
+      </section>
+
+      <section class="topic" id="c140">
+        <div class="topic-head"><span class="t-num">140</span><h3>Counters</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">body { counter-reset: section; }
+
+h2::before {
+  counter-increment: section;
+  content: counter(section) ". ";
+}</code></pre>
+        </div>
+        <p>Automatic numbering without touching the HTML.</p>
+      </section>
+
+      <section class="topic" id="c141">
+        <div class="topic-head"><span class="t-num">141</span><h3>accent-color</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">input[type="checkbox"] {
+  accent-color: blue;   /* colors native form controls */
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c142">
+        <div class="topic-head"><span class="t-num">142</span><h3>appearance</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">button { appearance: none; }   /* strip native chrome to build custom */</code></pre>
+        </div>
+        <p>Powerful for custom controls — just don't remove important affordances carelessly.</p>
+      </section>
+
+      <section class="topic" id="c143">
+        <div class="topic-head"><span class="t-num">143</span><h3>Accessibility CSS</h3></div>
+        <p>Never remove focus indicators without replacing them:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* bad: */
+button { outline: none; }
+
+/* good: */
+button:focus-visible {
+  outline: 3px solid blue;
+  outline-offset: 3px;
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c144">
+        <div class="topic-head"><span class="t-num">144</span><h3>Reduced motion</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}</code></pre>
+        </div>
+        <p>Essential for vestibular-motion accessibility.</p>
+      </section>
+
+      <section class="topic" id="c145">
+        <div class="topic-head"><span class="t-num">145</span><h3>Dark / light preference</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@media (prefers-color-scheme: dark) {
+  body { background: #111; color: white; }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c146">
+        <div class="topic-head"><span class="t-num">146</span><h3>Container queries</h3></div>
+        <p>Instead of responding to the <b>viewport</b>, respond to the <b>container's</b> size — perfect for reusable components:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.card-wrapper {
+  container-type: inline-size;
+}
+
+@container (min-width: 500px) {
+  .card { display: flex; }
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c147">
+        <div class="topic-head"><span class="t-num">147</span><h3>Cascade layers</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">@layer reset, base, components, utilities;
+
+@layer reset {
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .button { padding: 10px 20px; }
+}</code></pre>
+        </div>
+        <p>Layers give you explicit control over cascade order across whole stylesheets — increasingly useful on large projects.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 20 ============ -->
+    <div class="chapter" id="ch20">
+      <div class="chapter-head"><span class="chapter-num">// 20</span><h2>Architecture</h2></div>
+      <p class="chapter-intro">Beyond one giant stylesheet — how professionals organize CSS at scale.</p>
+
+      <section class="topic" id="c148">
+        <div class="topic-head"><span class="t-num">148</span><h3>CSS architecture</h3></div>
+        <p>Don't dump everything into one file. A common conceptual split:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">FILES</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">styles/
+  reset.css
+  variables.css
+  base.css
+  components.css
+  utilities.css
+  responsive.css</code></pre>
+        </div>
+        <p>In React/Next, component-scoped styling often replaces this — the principle (separation) stays.</p>
+      </section>
+
+      <section class="topic" id="c149">
+        <div class="topic-head"><span class="t-num">149</span><h3>Utility classes</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.flex { display: flex; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-4 { gap: 1rem; }</code></pre>
+        </div>
+        <p>The basic idea behind utility-first systems like Tailwind CSS.</p>
+      </section>
+
+      <section class="topic" id="c150">
+        <div class="topic-head"><span class="t-num">150</span><h3>BEM</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;div class="card"&gt;
+  &lt;h2 class="card__title"&gt;Hello&lt;/h2&gt;
+  &lt;button class="card__button"&gt;Read&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="card card--featured"&gt;...&lt;/div&gt;</code></pre>
+        </div>
+        <p>Pattern: <code class="ic">block__element--modifier</code>. Predictable, collision-free naming.</p>
+      </section>
+
+      <section class="topic" id="c151">
+        <div class="topic-head"><span class="t-num">151</span><h3>Debugging with DevTools</h3></div>
+        <p>You <b>must</b> know the browser DevTools (Chrome: <code class="ic">F12</code> or <code class="ic">Ctrl+Shift+I</code>). Key panels:</p>
+        <ul>
+          <li><b>Elements</b> — inspect the DOM</li>
+          <li><b>Styles</b> — see which rules apply, toggle them live</li>
+          <li><b>Computed</b> — what the browser actually computed</li>
+          <li><b>Layout</b> — box model visualization</li>
+          <li><b>Console</b> — errors and logs</li>
+          <li><b>Network</b> — requests and load times</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="c152">
+        <div class="topic-head"><span class="t-num">152</span><h3>Inspecting the box model</h3></div>
+        <p>When something doesn't align, open DevTools → Elements → the Layout tab. You'll see margin / border / padding / content layers for the selected element. It answers "why is this 340px when I said 300px?" instantly.</p>
+      </section>
+
+      <section class="topic" id="c153">
+        <div class="topic-head"><span class="t-num">153</span><h3>Common CSS problems</h3></div>
+        <ul>
+          <li><b>"Width isn't working"</b> → the element may be <code class="ic">display: inline</code>.</li>
+          <li><b>"z-index isn't working"</b> → check position and stacking contexts up the tree.</li>
+          <li><b>"height: 100% does nothing"</b> → the parent has no definite height.</li>
+          <li><b>"Content is overflowing"</b> → check width + padding, <code class="ic">box-sizing</code>, <code class="ic">min-width</code>, <code class="ic">white-space</code>, <code class="ic">overflow</code>.</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="c154">
+        <div class="topic-head"><span class="t-num">154</span><h3>Shorthand</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* instead of four lines: */
+margin-top: 10px; margin-right: 20px;
+margin-bottom: 10px; margin-left: 20px;
+
+/* write: */
+margin: 10px 20px;
+
+/* same idea: padding, border, background, font, transition, animation, flex */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c155">
+        <div class="topic-head"><span class="t-num">155</span><h3>min-width: 0</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">.item {
+  min-width: 0;   /* stops flex/grid items from blowing past their track */
+}</code></pre>
+        </div>
+        <p>The classic flexbox/grid fix for long unbreakable content.</p>
+      </section>
+
+      <section class="topic" id="c156">
+        <div class="topic-head"><span class="t-num">156</span><h3>Layers of layout</h3></div>
+        <p>When debugging a UI, reason in this order:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">1. Display
+2. Position
+3. Width / Height
+4. Box model
+5. Flex / Grid
+6. Typography
+7. Visual styling
+8. Animation</code></pre>
+        </div>
+        <p>This mindset saves hours of debugging.</p>
+      </section>
+    </div>
+
+    <!-- ============ CH 21 ============ -->
+    <div class="chapter" id="ch21">
+      <div class="chapter-head"><span class="chapter-num">// 21</span><h2>Mastery</h2></div>
+      <p class="chapter-intro">The finish line: what to prioritize, a real example, and the path forward.</p>
+
+      <section class="topic" id="c157">
+        <div class="topic-head"><span class="t-num">157</span><h3>Units you must master</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">px   %    rem    em    vw    vh    dvh    fr    auto
+min()  max()  clamp()</code></pre>
+        </div>
+        <p>That's the practical set. You don't need to memorize every CSS unit equally.</p>
+      </section>
+
+      <section class="topic" id="c158">
+        <div class="topic-head"><span class="t-num">158</span><h3>Properties to memorize</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">display  position  top/right/bottom/left  z-index
+width  height  min-width  max-width  min-height  max-height
+margin  padding  border  border-radius  box-sizing
+color  background  background-size  background-position
+font-family  font-size  font-weight  line-height  text-align
+overflow  opacity
+flex  flex-direction  flex-wrap  justify-content
+align-items  align-self  gap
+grid-template-columns  grid-template-rows
+grid-column  grid-row  grid-area
+transform  transition  animation
+object-fit  aspect-ratio  cursor</code></pre>
+        </div>
+        <p>Know these cold. Everything else is a lookup away.</p>
+      </section>
+
+      <section class="topic" id="c159">
+        <div class="topic-head"><span class="t-num">159</span><h3>Concepts you must master</h3></div>
+        <ul>
+          <li><b>Level 1 · Foundation</b> — selectors, cascade, specificity, inheritance, colors, units, box model, display.</li>
+          <li><b>Level 2 · Layout</b> — Flexbox, Grid, position, z-index, overflow, responsive, media queries.</li>
+          <li><b>Level 3 · UI</b> — typography, backgrounds, gradients, shadows, forms, pseudo-classes/elements, transitions, transforms, animations.</li>
+          <li><b>Level 4 · Modern</b> — variables, calc, min/max/clamp, aspect-ratio, object-fit, :is/:where/:has, container queries, nesting, cascade layers, logical properties.</li>
+          <li><b>Level 5 · Professional</b> — accessibility, responsive, architecture, BEM/utilities, DevTools, performance, component styling.</li>
+        </ul>
+      </section>
+
+      <section class="topic" id="c160">
+        <div class="topic-head"><span class="t-num">160</span><h3>Complete example</h3></div>
+        <p>All the concepts, together — a realistic responsive product card.</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">HTML</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-html">&lt;div class="container"&gt;
+  &lt;article class="card"&gt;
+    &lt;img src="image.jpg" alt="Product" class="card__image"&gt;
+    &lt;div class="card__content"&gt;
+      &lt;h2 class="card__title"&gt;Web Development Course&lt;/h2&gt;
+      &lt;p class="card__description"&gt;Learn modern HTML, CSS and JavaScript.&lt;/p&gt;
+      &lt;button class="card__button"&gt;Learn More&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">:root {
+  --primary: #2563eb;
+  --text: #111827;
+  --muted: #6b7280;
+  --radius: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #f3f4f6;
+}
+
+.container {
+  width: min(90%, 1200px);
+  margin-inline: auto;
+  padding-block: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgb(0 0 0 / 15%);
+}
+
+.card__image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.card__content { padding: 20px; }
+
+.card__title {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.card__description {
+  margin: 0 0 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.card__button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.card__button:hover { background: #1d4ed8; }
+.card__button:active { transform: scale(0.97); }
+
+.card__button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}</code></pre>
+        </div>
+        <p>Demonstrates: variables, reset, box-sizing, responsive width, Grid + auto-fit + minmax, gap, margin-inline, padding-block, radius, shadow, transitions, transform, aspect-ratio, object-fit, clamp, :hover/:active/:focus-visible, accessibility, responsive design.</p>
+      </section>
+
+      <section class="topic" id="c161">
+        <div class="topic-head"><span class="t-num">161</span><h3>What not to memorize</h3></div>
+        <p>Don't try to memorize hundreds of properties. Understand <b>how CSS works</b> and look up the uncommon stuff:</p>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">/* don't memorize: */
+clip-path: polygon(50% 0, 100% 100%, 0 100%);
+
+/* do remember: */
+/* "CSS has clip-path for custom shapes." → look it up when needed */</code></pre>
+        </div>
+      </section>
+
+      <section class="topic" id="c162">
+        <div class="topic-head"><span class="t-num">162</span><h3>The CSS mental model</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">HTML
+  &darr; DOM structure
+  &darr; Selectors
+  &darr; Cascade + Specificity
+  &darr; Box model
+  &darr; Display
+  &darr; Flex / Grid
+  &darr; Positioning
+  &darr; Responsive behavior
+  &darr; Typography
+  &darr; Colors / backgrounds
+  &darr; Transitions / animations</code></pre>
+        </div>
+        <p>If you understand this chain, CSS becomes much easier.</p>
+      </section>
+
+      <section class="topic" id="c163">
+        <div class="topic-head"><span class="t-num">163</span><h3>Learning order</h3></div>
+        <div class="code">
+          <div class="code-tab"><span class="lang">CSS</span><button class="copy-btn" type="button">copy</button></div>
+          <pre><code class="lang-css">01. Syntax            24. Transitions
+02. Selectors         25. Transform
+03. Cascade           26. Animations
+04. Specificity       27. CSS Variables
+05. Inheritance       28. calc()
+06. Colors            29. min / max / clamp
+07. Units             30. aspect-ratio
+08. Box model         31. object-fit
+09. Width / height    32. Gradients
+10. Margin / padding  33. Shadows
+11. Border            34. Logical properties
+12. Display           35. :is() / :where() / :has()
+13. Typography        36. Container queries
+14. Backgrounds       37. CSS nesting
+15. Flexbox           38. Cascade layers
+16. Grid              39. Accessibility
+17. Position          40. DevTools
+18. z-index           41. Architecture
+19. Overflow          42. Performance
+20. Responsive
+21. Media queries
+22. Forms
+23. Pseudo-classes / elements</code></pre>
+        </div>
+        <p>The bottom line: if you can build a responsive navbar, landing page, dashboard, product grid, login/register form, sidebar, modal, pricing section, portfolio and a full responsive website — <b>your CSS is in a strong place</b>. Move on to JavaScript and come back here to revise.</p>
+      </section>
+    </div>
+
+    <div class="topic-next">
+      <a href="#c1">&#8592; Back to topic 01</a>
+      <a href="index.html">Back to the roadmap &#8594;</a>
+    </div>
+  </main>
+</div>
+
+<button id="toTop" type="button" aria-label="Back to top">&#8593;</button>
+<div class="g-backdrop"></div>
+
+<footer class="guide-footer">
+  <div class="foot-name">made by <a href="mailto:tanzirul.islam56@gmail.com">Tanzirul Islam</a> · CSE, RUET</div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

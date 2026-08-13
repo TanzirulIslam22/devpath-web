@@ -1,0 +1,206 @@
+(function () {
+  'use strict';
+
+  /* ---------- mobile nav (home) ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var mobileNav = document.querySelector('nav.mobile');
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener('click', function () {
+      var open = mobileNav.classList.toggle('open');
+      menuBtn.textContent = open ? '\u00d7' : '\u2630';
+    });
+  }
+
+  /* ---------- code syntax highlighter ---------- */
+  function esc(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function highlight(codeEl, lang) {
+    var raw = codeEl.textContent;
+    var out = esc(raw);
+    var held = [];
+    var MARK = '\u0001';
+
+    function hold(re, cls) {
+      out = out.replace(re, function () {
+        var m = arguments[0];
+        var html = typeof cls === 'function'
+          ? cls.apply(null, arguments)
+          : '<span class="' + cls + '">' + m + '</span>';
+        held.push(html);
+        return MARK + (held.length - 1) + MARK;
+      });
+    }
+    function restore() {
+      while (/\u0001\d+\u0001/.test(out)) {
+        out = out.replace(/\u0001(\d+)\u0001/g, function (_, i) { return held[+i]; });
+      }
+      return out;
+    }
+
+    if (lang === 'css') {
+      hold(/\/\*[\s\S]*?\*\//g, 'tok-comment');
+      hold(/@[\w-]+/g, 'tok-at');
+      hold(/^[^{}\n]*\{/gm, 'tok-sel');
+      hold(/:\s*[^;{}\n]*/g, 'tok-value');
+      hold(/(^|\s)([\w-]+)(\s*)(?=\u0001\d+\u0001)/g, function (m, lead, name, trail) {
+        return lead + '<span class="tok-prop">' + name + '</span>' + trail;
+      });
+    } else {
+      hold(/&lt;!--[\s\S]*?--&gt;/g, 'tok-comment');
+      hold(/&lt;!DOCTYPE[\s\S]*?&gt;/gi, 'tok-doctype');
+      hold(/"([^"]*)"/g, 'tok-str');
+      hold(/'([^']*)'/g, 'tok-str');
+      hold(/&lt;\/?[a-zA-Z][\w:-]*/g, 'tok-tag');
+      hold(/\s([\w-]+)(?==)/g, function (m, name) {
+        return m.charAt(0) + '<span class="tok-attr">' + name + '</span>';
+      });
+    }
+    codeEl.innerHTML = restore();
+  }
+
+  document.querySelectorAll('code[class*="lang-"]').forEach(function (c) {
+    var m = c.className.match(/lang-([\w]+)/);
+    highlight(c, m ? m[1] : '');
+  });
+
+  /* ---------- copy buttons ---------- */
+  document.querySelectorAll('.code').forEach(function (block) {
+    var btn = block.querySelector('.copy-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var text = block.querySelector('code').textContent;
+      var done = function () {
+        btn.textContent = 'copied \u2713';
+        btn.classList.add('copied');
+        setTimeout(function () {
+          btn.textContent = 'copy';
+          btn.classList.remove('copied');
+        }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch (e) { /* ignore */ }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  /* ---------- guide: TOC scrollspy ---------- */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-link'));
+  var topics = tocLinks.map(function (l) {
+    var id = l.getAttribute('href').slice(1);
+    return { id: id, link: l, el: document.getElementById(id) };
+  }).filter(function (t) { return t.el; });
+
+  var activeId = null;
+  function setActive(id) {
+    if (id === activeId) return;
+    activeId = id;
+    tocLinks.forEach(function (l) {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + id);
+    });
+    var activeLink = tocLinks.filter(function (l) {
+      return l.getAttribute('href') === '#' + id;
+    })[0];
+    if (activeLink && activeLink.scrollIntoView) {
+      var list = document.querySelector('.toc-list');
+      if (list) {
+        var lb = activeLink.getBoundingClientRect();
+        var rb = list.getBoundingClientRect();
+        if (lb.top < rb.top || lb.bottom > rb.bottom) {
+          activeLink.scrollIntoView({ block: 'nearest' });
+        }
+      }
+    }
+  }
+
+  if ('IntersectionObserver' in window && topics.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) setActive(e.target.id);
+      });
+    }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
+    topics.forEach(function (t) { io.observe(t.el); });
+  } else {
+    window.addEventListener('scroll', function () {
+      var pos = window.scrollY + 140;
+      var cur = topics[0] ? topics[0].id : '';
+      topics.forEach(function (t) {
+        if (t.el.offsetTop <= pos) cur = t.id;
+      });
+      setActive(cur);
+    });
+  }
+
+  /* ---------- guide: TOC search filter ---------- */
+  var search = document.getElementById('tocSearch');
+  if (search) {
+    search.addEventListener('input', function () {
+      var q = search.value.trim().toLowerCase();
+      document.querySelectorAll('.toc-group').forEach(function (g) {
+        var any = false;
+        g.querySelectorAll('.toc-link').forEach(function (l) {
+          var show = !q || l.textContent.toLowerCase().indexOf(q) !== -1;
+          l.style.display = show ? '' : 'none';
+          if (show) any = true;
+        });
+        g.style.display = any ? '' : 'none';
+      });
+    });
+  }
+
+  /* ---------- guide: mobile TOC drawer ---------- */
+  var tocBtn = document.querySelector('.toc-open-btn');
+  var side = document.querySelector('.g-side');
+  var backdrop = document.querySelector('.g-backdrop');
+  function closeToc() {
+    if (!side) return;
+    side.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('show');
+  }
+  if (tocBtn && side) {
+    tocBtn.addEventListener('click', function () {
+      var open = side.classList.toggle('open');
+      if (backdrop) backdrop.classList.toggle('show', open);
+    });
+    if (backdrop) backdrop.addEventListener('click', closeToc);
+    document.querySelectorAll('.toc-link').forEach(function (l) {
+      l.addEventListener('click', closeToc);
+    });
+  }
+
+  /* ---------- reading progress bar ---------- */
+  var fill = document.querySelector('.p-fill');
+  var pct = document.querySelector('.p-pct');
+  if (fill) {
+    var update = function () {
+      var doc = document.documentElement;
+      var scrolled = window.scrollY;
+      var total = doc.scrollHeight - window.innerHeight;
+      var p = total > 0 ? (scrolled / total) * 100 : 0;
+      fill.style.width = p + '%';
+      if (pct) pct.textContent = Math.round(p) + '%';
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* ---------- back to top ---------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+})();
