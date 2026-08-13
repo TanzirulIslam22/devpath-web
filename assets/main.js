@@ -161,19 +161,26 @@
   var tocBtn = document.querySelector('.toc-open-btn');
   var side = document.querySelector('.g-side');
   var backdrop = document.querySelector('.g-backdrop');
-  function closeToc() {
+  function setToc(open) {
     if (!side) return;
-    side.classList.remove('open');
-    if (backdrop) backdrop.classList.remove('show');
+    side.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('show', open);
+    if (tocBtn) tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  function closeToc() { setToc(false); }
   if (tocBtn && side) {
     tocBtn.addEventListener('click', function () {
-      var open = side.classList.toggle('open');
-      if (backdrop) backdrop.classList.toggle('show', open);
+      setToc(!side.classList.contains('open'));
     });
     if (backdrop) backdrop.addEventListener('click', closeToc);
     document.querySelectorAll('.toc-link').forEach(function (l) {
       l.addEventListener('click', closeToc);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && side.classList.contains('open')) {
+        closeToc();
+        tocBtn.focus();
+      }
     });
   }
 
