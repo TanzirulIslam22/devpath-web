@@ -79,6 +79,10 @@
   });
 
   /* ---------- copy buttons ---------- */
+  var live = document.createElement('div');
+  live.className = 'sr-live';
+  live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
   document.querySelectorAll('.code').forEach(function (block) {
     var btn = block.querySelector('.copy-btn');
     if (!btn) return;
@@ -87,6 +91,7 @@
       var done = function () {
         btn.textContent = 'copied \u2713';
         btn.classList.add('copied');
+        live.textContent = 'Code copied to clipboard';
         setTimeout(function () {
           btn.textContent = 'copy';
           btn.classList.remove('copied');
