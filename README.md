@@ -59,6 +59,23 @@ Then open `http://localhost:3000`.
 Drag-and-drop the project folder at [app.netlify.com/drop](https://app.netlify.com/drop),
 or use the included `netlify.toml` with any CI/CD hook. No build command needed.
 
+### Validation
+
+```bash
+npm test        # runs scripts/validate.js (tag balance + anchor checks)
+```
+
+The same check runs automatically on every push via the GitHub Actions workflow.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| `Alt` + `/` | Focus the guide's table-of-contents search |
+| `Alt` + `↓` / `j` | Jump to the next topic |
+| `Alt` + `↑` / `k` | Jump to the previous topic |
+| `Esc` | Close the mobile nav or TOC drawer |
+
 ## Project structure
 
 ```
